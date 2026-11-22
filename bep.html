@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>2026-2027 5. Sınıf Bilişim Teknolojileri ve Yazılım BEP Planı Düzenleyici</title>
+<title>2026-2027 Bilişim Teknolojileri ve Yazılım BEP Planı Düzenleyici (5. ve 6. Sınıf)</title>
 <style>
   :root {
     --primary: #1e3a8a;
@@ -23,9 +23,78 @@
     overflow: hidden;
   }
 
+  /* Başlangıç Sınıf Seçim Ekranı */
+  .grade-modal {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.78);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 9999;
+    padding: 20px;
+  }
+  .grade-modal.hidden {
+    display: none;
+  }
+  .grade-card {
+    background: #fff;
+    max-width: 500px;
+    width: 100%;
+    border-radius: 10px;
+    padding: 28px 24px;
+    text-align: center;
+    box-shadow: 0 20px 45px rgba(0, 0, 0, 0.35);
+    border-top: 6px solid var(--primary);
+  }
+  .grade-card img {
+    width: 78px;
+    height: 78px;
+    object-fit: contain;
+    margin: 0 auto 12px auto;
+    display: block;
+  }
+  .grade-card h1 {
+    font-size: 18px;
+    color: var(--primary);
+    margin: 0 0 6px 0;
+  }
+  .grade-card p {
+    font-size: 13px;
+    color: #475569;
+    margin: 0 0 20px 0;
+  }
+  .grade-buttons {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+  }
+  .grade-btn {
+    padding: 16px 12px;
+    border: 2px solid var(--primary);
+    background: #f8fafc;
+    color: var(--primary);
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .grade-btn:hover {
+    background: var(--primary);
+    color: #fff;
+  }
+  .grade-btn span {
+    display: block;
+    font-size: 11px;
+    font-weight: 500;
+    margin-top: 4px;
+    opacity: 0.85;
+  }
+
   /* Sol Form Paneli */
   .sidebar {
-    width: 390px;
+    width: 395px;
     background: var(--bg-panel);
     border-right: 2px solid #cbd5e1;
     display: flex;
@@ -35,20 +104,39 @@
   }
 
   .sidebar-header {
-    padding: 14px 16px;
+    padding: 12px 16px;
     background: var(--primary);
     color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
   }
 
   .sidebar-header h2 {
-    margin: 0 0 4px 0;
-    font-size: 15px;
+    margin: 0 0 2px 0;
+    font-size: 14.5px;
   }
 
   .sidebar-header p {
     margin: 0;
     font-size: 11px;
     opacity: 0.9;
+  }
+
+  .btn-switch-grade {
+    background: rgba(255, 255, 255, 0.16);
+    color: #fff;
+    border: 1px solid rgba(255, 255, 255, 0.45);
+    border-radius: 4px;
+    padding: 6px 9px;
+    font-size: 11px;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .btn-switch-grade:hover {
+    background: rgba(255, 255, 255, 0.28);
   }
 
   .sidebar-content {
@@ -292,6 +380,7 @@
   }
 
   @media print {
+    .grade-modal { display: none !important; }
     body {
       display: block;
       background: #fff;
@@ -343,11 +432,33 @@
 </head>
 <body>
 
+  <!-- BAŞLANGIÇ SINIF SEÇİM EKRANI -->
+  <div id="gradeModal" class="grade-modal">
+    <div class="grade-card">
+      <img src="https://raw.githubusercontent.com/rayilmazan/rayilmazan.github.io/refs/heads/main/meblogo.png" alt="MEB Logo">
+      <h1>2026-2027 BEP Planı Düzenleyici</h1>
+      <p>Lütfen düzenlemek istediğiniz sınıf düzeyini seçerek devam edin:</p>
+      <div class="grade-buttons">
+        <button type="button" class="grade-btn" onclick="selectGrade(5)">
+          5. Sınıf
+          <span>Bilişim Teknolojileri ve Yazılım</span>
+        </button>
+        <button type="button" class="grade-btn" onclick="selectGrade(6)">
+          6. Sınıf
+          <span>Bilişim Teknolojileri ve Yazılım</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
   <!-- SOL PANEL: FORM GİRİŞLERİ -->
   <aside class="sidebar">
     <div class="sidebar-header">
-      <h2>BEP Planı Bilgi Girişi</h2>
-      <p>Boş bırakılan alanlar PDF çıktısında temiz/boş bırakılır.</p>
+      <div>
+        <h2>BEP Planı (<span id="activeGradeLabel">5. Sınıf</span>)</h2>
+        <p>Boş alanlar PDF çıktısında boş kalır.</p>
+      </div>
+      <button type="button" class="btn-switch-grade" onclick="openGradeModal()">Sınıf Değiştir</button>
     </div>
 
     <div class="sidebar-content">
@@ -489,7 +600,7 @@
         <div class="cover-title">
           <div class="meb">T.C.<br>MİLLÎ EĞİTİM BAKANLIĞI<br>Özel Eğitim ve Rehberlik Hizmetleri Genel Müdürlüğü</div>
           <div class="main">BİREYSELLEŞTİRİLMİŞ EĞİTİM PROGRAMI DOSYASI</div>
-          <div class="sub">2026-2027 Eğitim ve Öğretim Yılı · 5. sınıf Bilişim Teknolojileri ve Yazılım</div>
+          <div class="sub">2026-2027 Eğitim ve Öğretim Yılı · <span class="grade-text">5. sınıf</span> Bilişim Teknolojileri ve Yazılım</div>
           <div style="margin-top:8px; font-size:10.5pt;">Türkiye Yüzyılı Maarif Modeli (temel eğitim)</div>
           <img class="cover-logo" src="https://raw.githubusercontent.com/rayilmazan/rayilmazan.github.io/refs/heads/main/meblogo.png" alt="MEB Logo">
         </div>
@@ -546,7 +657,7 @@
         </tr>
         <tr>
           <th>Sınıfı</th>
-          <td>5. sınıf / [ŞUBE]</td>
+          <td><span class="grade-text">5. sınıf</span> / [ŞUBE]</td>
         </tr>
         <tr>
           <th>Okul numarası</th>
@@ -694,7 +805,7 @@
         <tbody>
           <!-- UDA 1 -->
           <tr>
-            <td rowspan="3">5. sınıf Bilişim Teknolojileri ve Yazılım dersinde öğrencinin araç kullanımı becerisini öğretim yılı sonunda bağımsız kullanması. (UDA: 15.09.2026 — 15.06.2027)</td>
+            <td rowspan="3"><span class="grade-text">5. sınıf</span> Bilişim Teknolojileri ve Yazılım dersinde öğrencinin araç kullanımı becerisini öğretim yılı sonunda bağımsız kullanması. (UDA: 15.09.2026 — 15.06.2027)</td>
             <td>Öğrenci, araç kullanımı ile ilgili verilen 1. basamak görevini 4/5 denemede bağımsız tamamlar.</td>
             <td>4/5 (%80)</td>
             <td>Doğrudan öğretim, model olma</td>
@@ -730,7 +841,7 @@
 
           <!-- UDA 2 -->
           <tr>
-            <td rowspan="3">5. sınıf Bilişim Teknolojileri ve Yazılım dersinde öğrencinin adım adım yönerge becerisini öğretim yılı sonunda bağımsız kullanması. (UDA: 15.09.2026 — 15.06.2027)</td>
+            <td rowspan="3"><span class="grade-text">5. sınıf</span> Bilişim Teknolojileri ve Yazılım dersinde öğrencinin adım adım yönerge becerisini öğretim yılı sonunda bağımsız kullanması. (UDA: 15.09.2026 — 15.06.2027)</td>
             <td>Öğrenci, adım adım yönerge ile ilgili verilen 1. basamak görevini 4/5 denemede bağımsız tamamlar.</td>
             <td>4/5 (%80)</td>
             <td>Doğrudan öğretim, model olma</td>
@@ -766,7 +877,7 @@
 
           <!-- UDA 3 -->
           <tr>
-            <td rowspan="3">5. sınıf Bilişim Teknolojileri ve Yazılım dersinde öğrencinin dijital güvenlik becerisini öğretim yılı sonunda bağımsız kullanması. (UDA: 15.09.2026 — 15.06.2027)</td>
+            <td rowspan="3"><span class="grade-text">5. sınıf</span> Bilişim Teknolojileri ve Yazılım dersinde öğrencinin dijital güvenlik becerisini öğretim yılı sonunda bağımsız kullanması. (UDA: 15.09.2026 — 15.06.2027)</td>
             <td>Öğrenci, dijital güvenlik ile ilgili verilen 1. basamak görevini 4/5 denemede bağımsız tamamlar.</td>
             <td>4/5 (%80)</td>
             <td>Doğrudan öğretim, model olma</td>
@@ -802,7 +913,7 @@
 
           <!-- UDA 4 -->
           <tr>
-            <td rowspan="3">5. sınıf Bilişim Teknolojileri ve Yazılım dersinde öğrencinin basit üretim becerisini öğretim yılı sonunda bağımsız kullanması. (UDA: 15.09.2026 — 15.06.2027)</td>
+            <td rowspan="3"><span class="grade-text">5. sınıf</span> Bilişim Teknolojileri ve Yazılım dersinde öğrencinin basit üretim becerisini öğretim yılı sonunda bağımsız kullanması. (UDA: 15.09.2026 — 15.06.2027)</td>
             <td>Öğrenci, basit üretim ile ilgili verilen 1. basamak görevini 4/5 denemede bağımsız tamamlar.</td>
             <td>4/5 (%80)</td>
             <td>Doğrudan öğretim, model olma</td>
@@ -903,6 +1014,23 @@
 
 <script>
   const inputs = document.querySelectorAll('.sidebar input[data-target]');
+  const gradeModal = document.getElementById('gradeModal');
+  const activeGradeLabel = document.getElementById('activeGradeLabel');
+
+  function selectGrade(grade) {
+    const label = grade === 6 ? '6. sınıf' : '5. sınıf';
+    const shortLabel = grade === 6 ? '6. Sınıf' : '5. Sınıf';
+    document.querySelectorAll('.grade-text').forEach(el => {
+      el.textContent = label;
+    });
+    activeGradeLabel.textContent = shortLabel;
+    document.title = `2026-2027 ${shortLabel} Bilişim Teknolojileri ve Yazılım BEP Planı Düzenleyici`;
+    gradeModal.classList.add('hidden');
+  }
+
+  function openGradeModal() {
+    gradeModal.classList.remove('hidden');
+  }
 
   function syncField(input) {
     const key = input.getAttribute('data-target');
