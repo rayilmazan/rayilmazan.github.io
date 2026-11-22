@@ -1,0 +1,883 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2026-2027 5. Sınıf Bilişim Teknolojileri ve Yazılım BEP Planı Düzenleyici</title>
+<style>
+  :root {
+    --primary: #1e3a8a;
+    --border: #334155;
+    --bg-panel: #f8fafc;
+    --highlight: #fef08a;
+  }
+
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: #e2e8f0;
+    color: #0f172a;
+    display: flex;
+    height: 100vh;
+    overflow: hidden;
+  }
+
+  /* Sol Form Paneli */
+  .sidebar {
+    width: 390px;
+    background: var(--bg-panel);
+    border-right: 2px solid #cbd5e1;
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    flex-shrink: 0;
+  }
+
+  .sidebar-header {
+    padding: 14px 16px;
+    background: var(--primary);
+    color: #fff;
+  }
+
+  .sidebar-header h2 {
+    margin: 0 0 4px 0;
+    font-size: 15px;
+  }
+
+  .sidebar-header p {
+    margin: 0;
+    font-size: 11px;
+    opacity: 0.9;
+  }
+
+  .sidebar-content {
+    padding: 14px;
+    overflow-y: auto;
+    flex: 1;
+  }
+
+  .form-group-title {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--primary);
+    text-transform: uppercase;
+    border-bottom: 1px solid #cbd5e1;
+    padding-bottom: 4px;
+    margin: 14px 0 8px 0;
+  }
+  .form-group-title:first-child { margin-top: 0; }
+
+  .field {
+    margin-bottom: 8px;
+  }
+
+  .field label {
+    display: block;
+    font-size: 11.5px;
+    font-weight: 600;
+    margin-bottom: 2px;
+    color: #334155;
+  }
+
+  .field input, .field textarea {
+    width: 100%;
+    padding: 6px 8px;
+    border: 1px solid #94a3b8;
+    border-radius: 4px;
+    font-size: 12.5px;
+    font-family: inherit;
+  }
+
+  .field input:focus, .field textarea:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 2px rgba(30, 58, 138, 0.15);
+  }
+
+  .grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+
+  .sidebar-footer {
+    padding: 12px 16px;
+    background: #fff;
+    border-top: 1px solid #cbd5e1;
+    display: flex;
+    gap: 8px;
+  }
+
+  .btn {
+    flex: 1;
+    padding: 10px;
+    border: none;
+    border-radius: 5px;
+    font-weight: 600;
+    font-size: 13px;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+
+  .btn-pdf {
+    background: #15803d;
+    color: #fff;
+  }
+  .btn-pdf:hover { background: #166534; }
+
+  .btn-clear {
+    background: #e2e8f0;
+    color: #334155;
+    flex: 0.45;
+  }
+  .btn-clear:hover { background: #cbd5e1; }
+
+  /* Sağ Belge Önizleme Alanı */
+  .preview-area {
+    flex: 1;
+    overflow-y: auto;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 24px;
+  }
+
+  .page {
+    width: 210mm;
+    min-height: 297mm;
+    background: #fff;
+    padding: 14mm 15mm;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.12);
+    font-size: 10pt;
+    line-height: 1.35;
+    position: relative;
+  }
+
+  .page.landscape {
+    width: 297mm;
+    min-height: 210mm;
+  }
+
+  h1, h2, h3 { margin: 0; }
+  .doc-header {
+    text-align: center;
+    font-weight: bold;
+    margin-bottom: 12px;
+    line-height: 1.4;
+  }
+
+  .cover-box {
+    border: 2px solid #000;
+    padding: 28px 22px;
+    min-height: 260mm;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  .cover-title {
+    text-align: center;
+    margin-top: 20px;
+  }
+
+  .cover-title .meb { font-size: 14pt; font-weight: bold; }
+  .cover-title .main { font-size: 18pt; font-weight: bold; margin: 24px 0 12px 0; }
+  .cover-title .sub { font-size: 12pt; font-weight: 600; }
+
+  .cover-note {
+    border: 1px dashed #64748b;
+    padding: 10px;
+    font-size: 9pt;
+    color: #334155;
+    background: #f8fafc;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 10px;
+    font-size: 9.2pt;
+  }
+
+  th, td {
+    border: 1px solid #000;
+    padding: 5px 7px;
+    vertical-align: middle;
+  }
+
+  th {
+    background: #f1f5f9;
+    font-weight: bold;
+    text-align: left;
+  }
+
+  .cover-table td {
+    padding: 10px;
+    font-size: 11pt;
+  }
+
+  .section-title {
+    font-size: 10.5pt;
+    font-weight: bold;
+    background: #e2e8f0;
+    padding: 6px 8px;
+    border: 1px solid #000;
+    border-bottom: none;
+    margin-top: 8px;
+  }
+
+  .footnote {
+    font-size: 8pt;
+    color: #1e293b;
+    margin: 2px 0;
+  }
+
+  /* Dinamik Alan Vurgusu (Sadece Ekranda) */
+  .dyn {
+    font-weight: 600;
+    color: #0f172a;
+    background-color: var(--highlight);
+    padding: 0 3px;
+    border-radius: 2px;
+  }
+  .dyn:empty::before {
+    content: attr(data-placeholder);
+    color: #94a3b8;
+    font-weight: normal;
+    font-style: italic;
+  }
+
+  .sign-box {
+    margin-top: 18px;
+    display: flex;
+    justify-content: flex-end;
+  }
+
+  .sign-inner {
+    width: 260px;
+    text-align: center;
+    line-height: 1.6;
+  }
+
+  /* Yazdırma ve PDF Ayarları */
+  @media print {
+    body {
+      display: block;
+      background: #fff;
+      height: auto;
+      overflow: visible;
+    }
+    .sidebar { display: none !important; }
+    .preview-area {
+      padding: 0;
+      display: block;
+      overflow: visible;
+    }
+    .page {
+      box-shadow: none;
+      margin: 0;
+      width: 100%;
+      min-height: auto;
+      page-break-after: always;
+      padding: 8mm;
+    }
+    .page:last-child {
+      page-break-after: auto;
+    }
+    .dyn {
+      background-color: transparent !important;
+      padding: 0;
+    }
+    /* Boş bırakılan alanların PDF'te tamamen boş görünmesi */
+    .dyn:empty::before {
+      content: "" !important;
+    }
+  }
+</style>
+</head>
+<body>
+
+  <!-- SOL PANEL: FORM GİRİŞLERİ -->
+  <aside class="sidebar">
+    <div class="sidebar-header">
+      <h2>BEP Planı Bilgi Girişi</h2>
+      <p>Boş bırakılan alanlar PDF çıktısında temiz/boş bırakılır.</p>
+    </div>
+
+    <div class="sidebar-content">
+      <div class="form-group-title">1. Öğrenci ve Okul Bilgileri</div>
+      <div class="field">
+        <label>[ÖĞRENCİ ADI SOYADI]</label>
+        <input type="text" data-target="ogr_ad" placeholder="Örn: Ahmet YILMAZ">
+      </div>
+      <div class="field">
+        <label>[OKUL ADI]</label>
+        <input type="text" data-target="okul_adi" placeholder="Örn: Elmalar Şehit Cihan Karabörk Ortaokulu">
+      </div>
+      <div class="grid-2">
+        <div class="field">
+          <label>[OKUL NUMARASI]</label>
+          <input type="text" data-target="okul_no" placeholder="Örn: 145">
+        </div>
+        <div class="field">
+          <label>[DOĞUM TARİHİ]</label>
+          <input type="text" data-target="dogum_tarihi" placeholder="Örn: 12.05.2015">
+        </div>
+      </div>
+
+      <div class="form-group-title">2. Aile İle İlgili Bilgiler (Anne)</div>
+      <div class="grid-2">
+        <div class="field">
+          <label>[ANNE ADI]</label>
+          <input type="text" data-target="anne_ad">
+        </div>
+        <div class="field">
+          <label>[TELEFON] (Anne)</label>
+          <input type="text" data-target="anne_tel">
+        </div>
+      </div>
+      <div class="field">
+        <label>[EV ADRESİ] (Anne)</label>
+        <input type="text" data-target="anne_ev">
+      </div>
+      <div class="field">
+        <label>[İŞ ADRESİ] (Anne)</label>
+        <input type="text" data-target="anne_is">
+      </div>
+
+      <div class="form-group-title">3. Aile İle İlgili Bilgiler (Baba)</div>
+      <div class="grid-2">
+        <div class="field">
+          <label>[BABA ADI]</label>
+          <input type="text" data-target="baba_ad">
+        </div>
+        <div class="field">
+          <label>[TELEFON] (Baba)</label>
+          <input type="text" data-target="baba_tel">
+        </div>
+      </div>
+      <div class="field">
+        <label>[EV ADRESİ] (Baba)</label>
+        <input type="text" data-target="baba_ev">
+      </div>
+      <div class="field">
+        <label>[İŞ ADRESİ] (Baba)</label>
+        <input type="text" data-target="baba_is">
+      </div>
+
+      <div class="form-group-title">4. Aile İle İlgili Bilgiler (Veli / Vasi)</div>
+      <div class="grid-2">
+        <div class="field">
+          <label>[VELİ / VASİ ADI]</label>
+          <input type="text" data-target="veli_ad">
+        </div>
+        <div class="field">
+          <label>[TELEFON] (Veli/Vasi)</label>
+          <input type="text" data-target="veli_tel">
+        </div>
+      </div>
+      <div class="field">
+        <label>[EV ADRESİ] (Veli/Vasi)</label>
+        <input type="text" data-target="veli_ev">
+      </div>
+      <div class="field">
+        <label>[İŞ ADRESİ] (Veli/Vasi)</label>
+        <input type="text" data-target="veli_is">
+      </div>
+
+      <div class="form-group-title">5. BEP Geliştirme Birimi Üyeleri</div>
+      <div class="field">
+        <label>Müdür / müdür yardımcısı (BEP geliştirme birim başkanı)</label>
+        <input type="text" data-target="uye_baskan" placeholder="[AD SOYAD]">
+      </div>
+      <div class="field">
+        <label>Öğrencinin velisi (anne/baba/yasal vasi)</label>
+        <input type="text" data-target="uye_veli" placeholder="[AD SOYAD]">
+      </div>
+      <div class="field">
+        <label>Öğrencinin sınıf öğretmeni</label>
+        <input type="text" data-target="uye_sinif" placeholder="[AD SOYAD]">
+      </div>
+      <div class="field">
+        <label>Bilişim Teknolojileri ve Yazılım alan öğretmeni</label>
+        <input type="text" data-target="uye_bilisim" placeholder="[AD SOYAD]">
+      </div>
+      <div class="field">
+        <label>Rehber öğretmen / psikolojik danışman</label>
+        <input type="text" data-target="uye_rehber" placeholder="[AD SOYAD]">
+      </div>
+      <div class="field">
+        <label>Özel eğitim öğretmeni (varsa)</label>
+        <input type="text" data-target="uye_ozelegitim" placeholder="[AD SOYAD]">
+      </div>
+      <div class="field">
+        <label>Özel eğitim değerlendirme kurulundan üye (varsa)</label>
+        <input type="text" data-target="uye_kurul" placeholder="[AD SOYAD]">
+      </div>
+
+      <div class="form-group-title">6. Onay Bilgileri</div>
+      <div class="grid-2">
+        <div class="field">
+          <label>Okul Müdürü [AD SOYAD]</label>
+          <input type="text" data-target="okul_muduru">
+        </div>
+        <div class="field">
+          <label>Tarih (…/…/20…)</label>
+          <input type="text" data-target="onay_tarih" placeholder="Örn: 15/09/2026">
+        </div>
+      </div>
+    </div>
+
+    <div class="sidebar-footer">
+      <button type="button" class="btn btn-clear" onclick="clearAll()">Temizle</button>
+      <button type="button" class="btn btn-pdf" onclick="window.print()">PDF İndir / Yazdır</button>
+    </div>
+  </aside>
+
+  <!-- SAĞ PANEL: BELGE ÖNİZLEME -->
+  <main class="preview-area">
+
+    <!-- SAYFA 1: KAPAK -->
+    <section class="page">
+      <div class="cover-box">
+        <div class="cover-title">
+          <div class="meb">T.C.<br>MİLLÎ EĞİTİM BAKANLIĞI<br>Özel Eğitim ve Rehberlik Hizmetleri Genel Müdürlüğü</div>
+          <div class="main">BİREYSELLEŞTİRİLMİŞ EĞİTİM PROGRAMI DOSYASI</div>
+          <div class="sub">2026-2027 Eğitim ve Öğretim Yılı · 5. sınıf Bilişim Teknolojileri ve Yazılım</div>
+          <div style="margin-top:8px; font-size:10.5pt;">Türkiye Yüzyılı Maarif Modeli (temel eğitim)</div>
+        </div>
+
+        <div class="cover-note">
+          Bu dosya örnek/düzenlenebilir BEP taslağıdır. Gerçek öğrenci, okul veya tanı bilgisi içermez. Nihai BEP, öğrencinin RAM raporu ve BEP geliştirme birimi kararıyla doldurulur; resmi belge niteliği taşımaz.
+        </div>
+
+        <div>
+          <table class="cover-table">
+            <tr>
+              <th colspan="3" style="text-align:center; font-size:12pt;">ÖĞRENCİNİN</th>
+            </tr>
+            <tr>
+              <td style="width:32%; font-weight:bold;">ADI SOYADI</td>
+              <td style="width:4%; text-align:center;">:</td>
+              <td><span class="dyn" data-bind="ogr_ad" data-placeholder="[ÖĞRENCİ ADI SOYADI]"></span></td>
+            </tr>
+            <tr>
+              <td style="font-weight:bold;">OKULU</td>
+              <td style="text-align:center;">:</td>
+              <td><span class="dyn" data-bind="okul_adi" data-placeholder="[OKUL ADI]"></span></td>
+            </tr>
+            <tr>
+              <td style="font-weight:bold;">NUMARASI</td>
+              <td style="text-align:center;">:</td>
+              <td><span class="dyn" data-bind="okul_no" data-placeholder="[OKUL NUMARASI]"></span></td>
+            </tr>
+            <tr>
+              <td style="font-weight:bold;">BEP SÜRESİ</td>
+              <td style="text-align:center;">:</td>
+              <td>15.09.2026 — 15.06.2027</td>
+            </tr>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- SAYFA 2: I - ÖĞRENCİ BİLGİLERİ -->
+    <section class="page">
+      <div class="doc-header">
+        T.C.<br>
+        [İL] Valiliği / Kaymakamlığı<br>
+        İl / İlçe Millî Eğitim Müdürlüğü<br>
+        <span class="dyn" data-bind="okul_adi" data-placeholder="[OKUL ADI]"></span><br>
+        2026-2027 Eğitim ve Öğretim Yılı Bireyselleştirilmiş Eğitim Programı Dosyası
+      </div>
+
+      <div class="section-title">I – ÖĞRENCİ İLE İLGİLİ BİLGİLER</div>
+      <table>
+        <tr>
+          <th style="width:42%;">Adı-Soyadı</th>
+          <td><span class="dyn" data-bind="ogr_ad" data-placeholder="[ÖĞRENCİ ADI SOYADI]"></span></td>
+        </tr>
+        <tr>
+          <th>Sınıfı</th>
+          <td>5. sınıf / [ŞUBE]</td>
+        </tr>
+        <tr>
+          <th>Okul numarası</th>
+          <td><span class="dyn" data-bind="okul_no" data-placeholder="[OKUL NUMARASI]"></span></td>
+        </tr>
+        <tr>
+          <th>Doğum tarihi</th>
+          <td><span class="dyn" data-bind="dogum_tarihi" data-placeholder="[DOĞUM TARİHİ]"></span></td>
+        </tr>
+        <tr>
+          <th>İl/ilçe özel eğitim hizmetleri yerleştirme kurul kararı</th>
+          <td>[KURUL KARARI]</td>
+        </tr>
+        <tr>
+          <th>Özel eğitim ihtiyacına yönelik aldığı eğitsel tanı</th>
+          <td>[RAM RAPORUNA GÖRE YAZILIR — BOŞ BIRAKILABİLİR]</td>
+        </tr>
+        <tr>
+          <th>Varsa daha önce aldığı okul içi ve okul dışı destek eğitim hizmetleri ve süresi*</th>
+          <td>[DESTEK EĞİTİM ODASI / REHABİLİTASYON — SÜRE]</td>
+        </tr>
+        <tr>
+          <th>Varsa almakta olduğu okul dışı destek eğitim hizmetleri ve süresi**</th>
+          <td>[VARSA YAZILIR]</td>
+        </tr>
+        <tr>
+          <th>Varsa kullandığı destek materyalleri/cihazlar (protez, işitme cihazı, baston, büyüteç vb.)</th>
+          <td>[VARSA]</td>
+        </tr>
+        <tr>
+          <th>Önemli sağlık bilgileri (alerji, sürekli kullandığı ilaç, tüketmesi sakıncalı gıdalar vb.)</th>
+          <td>[ALERJİ, İLAÇ VB.]</td>
+        </tr>
+        <tr>
+          <th>Eğitim ortamına ilişkin düzenlemeler***</th>
+          <td>[OTURMA DÜZENİ, IŞIK, GÜRÜLTÜ VB.]</td>
+        </tr>
+        <tr>
+          <th>BEP Başlangıç Tarihi</th>
+          <td>15.09.2026</td>
+        </tr>
+        <tr>
+          <th>BEP Bitiş Tarihi</th>
+          <td>15.06.2027</td>
+        </tr>
+      </table>
+
+      <div class="section-title">Aile İle İlgili Bilgiler</div>
+      <table>
+        <tr>
+          <th style="width:19%;"></th>
+          <th style="width:27%;">Anne</th>
+          <th style="width:27%;">Baba</th>
+          <th style="width:27%;">Veli/Vasi</th>
+        </tr>
+        <tr>
+          <th>Adı Soyadı</th>
+          <td><span class="dyn" data-bind="anne_ad" data-placeholder="[ANNE ADI]"></span></td>
+          <td><span class="dyn" data-bind="baba_ad" data-placeholder="[BABA ADI]"></span></td>
+          <td><span class="dyn" data-bind="veli_ad" data-placeholder="[VELİ / VASİ ADI]"></span></td>
+        </tr>
+        <tr>
+          <th>Telefon</th>
+          <td><span class="dyn" data-bind="anne_tel" data-placeholder="[TELEFON]"></span></td>
+          <td><span class="dyn" data-bind="baba_tel" data-placeholder="[TELEFON]"></span></td>
+          <td><span class="dyn" data-bind="veli_tel" data-placeholder="[TELEFON]"></span></td>
+        </tr>
+        <tr>
+          <th>Ev Adresi</th>
+          <td><span class="dyn" data-bind="anne_ev" data-placeholder="[EV ADRESİ]"></span></td>
+          <td><span class="dyn" data-bind="baba_ev" data-placeholder="[EV ADRESİ]"></span></td>
+          <td><span class="dyn" data-bind="veli_ev" data-placeholder="[EV ADRESİ]"></span></td>
+        </tr>
+        <tr>
+          <th>İş Adresi</th>
+          <td><span class="dyn" data-bind="anne_is" data-placeholder="[İŞ ADRESİ]"></span></td>
+          <td><span class="dyn" data-bind="baba_is" data-placeholder="[İŞ ADRESİ]"></span></td>
+          <td><span class="dyn" data-bind="veli_is" data-placeholder="[İŞ ADRESİ]"></span></td>
+        </tr>
+      </table>
+
+      <p class="footnote">* Öğrencinin daha önce almış olduğu okul içi ve okul dışı destek eğitim hizmetleri (destek eğitim odası, özel eğitim ve rehabilitasyon vb.) süresi ile birlikte bu kısma yazılmalıdır.</p>
+      <p class="footnote">** Öğrencinin BEP tamamlanma tarihine kadar aldığı/alacağı okul dışı destek eğitim hizmetleri süresi ile birlikte yazılır.</p>
+      <p class="footnote">*** Eğitim-öğretim yılı boyunca öğrencinin bireysel ihtiyaçlarına uygun olarak sınıf içi ve sınıf dışında yapılacak fiziki ortam düzenlemesi yazılır.</p>
+    </section>
+
+    <!-- SAYFA 3: II - EĞİTSEL PERFORMANS FORMU -->
+    <section class="page">
+      <div class="section-title">II – EĞİTSEL PERFORMANS FORMU* · Bilişim Teknolojileri ve Yazılım</div>
+      <table>
+        <tr>
+          <th style="width:30%;">Öğrencinin Gelişim Öyküsü</th>
+          <td>[Öğretmen, öğrencinin gelişim öyküsünü RAM raporu, kaba değerlendirme ve aile görüşmesine göre yazar.]</td>
+        </tr>
+        <tr>
+          <th>Gelişim alanları / Dersler</th>
+          <th>Performans Düzeyi</th>
+        </tr>
+        <tr>
+          <td><strong>Araç Kullanımı</strong></td>
+          <td>Öğretmen, öğrencinin bu alandaki mevcut performansını RAM raporu ve kaba değerlendirmeye göre yazar. Örnek: kısmen bağımsız / ipucuyla / henüz başlamadı.</td>
+        </tr>
+        <tr>
+          <td><strong>Adım Adım Yönerge</strong></td>
+          <td>Öğretmen, öğrencinin bu alandaki mevcut performansını RAM raporu ve kaba değerlendirmeye göre yazar. Örnek: kısmen bağımsız / ipucuyla / henüz başlamadı.</td>
+        </tr>
+        <tr>
+          <td><strong>Dijital Güvenlik</strong></td>
+          <td>Öğretmen, öğrencinin bu alandaki mevcut performansını RAM raporu ve kaba değerlendirmeye göre yazar. Örnek: kısmen bağımsız / ipucuyla / henüz başlamadı.</td>
+        </tr>
+        <tr>
+          <td><strong>Basit Üretim</strong></td>
+          <td>Öğretmen, öğrencinin bu alandaki mevcut performansını RAM raporu ve kaba değerlendirmeye göre yazar. Örnek: kısmen bağımsız / ipucuyla / henüz başlamadı.</td>
+        </tr>
+        <tr>
+          <th>Varsa davranış problemini tanımlayınız.**</th>
+          <td>[YOK / VARSA KISA TANIM — davranış değiştirme programı ayrı hazırlanır]</td>
+        </tr>
+      </table>
+      <p class="footnote">* Öğrencinin takip ettiği program esas alınarak güçlü yanları belirlenir; yıl içinde geliştirmesi beklenen gelişim alanlarına/derslere ilişkin amaçlar performans düzeyine göre yazılır.</p>
+      <p class="footnote">** Öğrencinin davranış problemi varsa davranışların azaltılmasına yönelik davranış değiştirme programı ayrıca hazırlanır.</p>
+    </section>
+
+    <!-- SAYFA 4: III - BİREYSELLEŞTİRİLMİŞ EĞİTİM PLANI -->
+    <section class="page">
+      <div class="section-title">III — BİREYSELLEŞTİRİLMİŞ EĞİTİM PLANI · Bilişim Teknolojileri ve Yazılım · 2026-2027</div>
+      <div style="border:1px solid #000; border-bottom:none; padding:5px 7px; font-size:8.5pt; background:#f8fafc;">
+        Uzun dönemli amaçlar BEP süresi içindedir (15.09.2026 — 15.06.2027). Kısa dönemli amaçlar bu süreyi 1. dönem, ara dönem ve yıl sonu basamaklarına böler; son KDA BEP bitiş tarihiyle biter.
+      </div>
+      <table style="font-size:8pt;">
+        <thead>
+          <tr>
+            <th style="width:17%;">Uzun dönemli amaç</th>
+            <th style="width:17%;">Kısa dönemli amaç</th>
+            <th style="width:7%;">Ölçüt</th>
+            <th style="width:11%;">Yöntem ve teknik</th>
+            <th style="width:11%;">Materyal</th>
+            <th style="width:8%;">Başlama</th>
+            <th style="width:8%;">Bitiş</th>
+            <th style="width:8%;">Ölçme-değ.</th>
+            <th style="width:8%;">Değ. yöntemi</th>
+            <th style="width:5%;">Değ. tarihi</th>
+          </tr>
+        </thead>
+        <tbody>
+          <!-- UDA 1 -->
+          <tr>
+            <td rowspan="3">5. sınıf Bilişim Teknolojileri ve Yazılım dersinde öğrencinin araç kullanımı becerisini öğretim yılı sonunda bağımsız kullanması. (UDA: 15.09.2026 — 15.06.2027)</td>
+            <td>Öğrenci, araç kullanımı ile ilgili verilen 1. basamak görevini 4/5 denemede bağımsız tamamlar.</td>
+            <td>4/5 (%80)</td>
+            <td>Doğrudan öğretim, model olma</td>
+            <td>Ders kitabı, çalışma kâğıdı, somut materyal, görsel ipucu</td>
+            <td>15.09.2026</td>
+            <td>15.12.2026</td>
+            <td>Ölçüt bağımlı kayıt</td>
+            <td>Gözlem ve çalışma örneği</td>
+            <td>1. dönem sonu</td>
+          </tr>
+          <tr>
+            <td>Öğrenci, araç kullanımı ile ilgili verilen 2. basamak görevini 4/5 denemede bağımsız tamamlar.</td>
+            <td>4/5 (%80)</td>
+            <td>İpucunun giderek azaltılması</td>
+            <td>Ders kitabı, çalışma kâğıdı, somut materyal, görsel ipucu</td>
+            <td>15.12.2026</td>
+            <td>15.03.2027</td>
+            <td>Ölçüt bağımlı kayıt</td>
+            <td>Gözlem ve çalışma örneği</td>
+            <td>2. dönem başı</td>
+          </tr>
+          <tr>
+            <td>Öğrenci, araç kullanımı ile ilgili verilen 3. basamak görevini 4/5 denemede bağımsız tamamlar.</td>
+            <td>4/5 (%80)</td>
+            <td>Bağımsız deneme, pekiştireç</td>
+            <td>Ders kitabı, çalışma kâğıdı, somut materyal, görsel ipucu</td>
+            <td>15.03.2027</td>
+            <td>15.06.2027</td>
+            <td>Ölçüt bağımlı kayıt</td>
+            <td>Gözlem ve çalışma örneği</td>
+            <td>Yıl sonu</td>
+          </tr>
+
+          <!-- UDA 2 -->
+          <tr>
+            <td rowspan="3">5. sınıf Bilişim Teknolojileri ve Yazılım dersinde öğrencinin adım adım yönerge becerisini öğretim yılı sonunda bağımsız kullanması. (UDA: 15.09.2026 — 15.06.2027)</td>
+            <td>Öğrenci, adım adım yönerge ile ilgili verilen 1. basamak görevini 4/5 denemede bağımsız tamamlar.</td>
+            <td>4/5 (%80)</td>
+            <td>Doğrudan öğretim, model olma</td>
+            <td>Ders kitabı, çalışma kâğıdı, somut materyal, görsel ipucu</td>
+            <td>15.09.2026</td>
+            <td>15.12.2026</td>
+            <td>Ölçüt bağımlı kayıt</td>
+            <td>Gözlem ve çalışma örneği</td>
+            <td>1. dönem sonu</td>
+          </tr>
+          <tr>
+            <td>Öğrenci, adım adım yönerge ile ilgili verilen 2. basamak görevini 4/5 denemede bağımsız tamamlar.</td>
+            <td>4/5 (%80)</td>
+            <td>İpucunun giderek azaltılması</td>
+            <td>Ders kitabı, çalışma kâğıdı, somut materyal, görsel ipucu</td>
+            <td>15.12.2026</td>
+            <td>15.03.2027</td>
+            <td>Ölçüt bağımlı kayıt</td>
+            <td>Gözlem ve çalışma örneği</td>
+            <td>2. dönem başı</td>
+          </tr>
+          <tr>
+            <td>Öğrenci, adım adım yönerge ile ilgili verilen 3. basamak görevini 4/5 denemede bağımsız tamamlar.</td>
+            <td>4/5 (%80)</td>
+            <td>Bağımsız deneme, pekiştireç</td>
+            <td>Ders kitabı, çalışma kâğıdı, somut materyal, görsel ipucu</td>
+            <td>15.03.2027</td>
+            <td>15.06.2027</td>
+            <td>Ölçüt bağımlı kayıt</td>
+            <td>Gözlem ve çalışma örneği</td>
+            <td>Yıl sonu</td>
+          </tr>
+
+          <!-- UDA 3 -->
+          <tr>
+            <td rowspan="3">5. sınıf Bilişim Teknolojileri ve Yazılım dersinde öğrencinin dijital güvenlik becerisini öğretim yılı sonunda bağımsız kullanması. (UDA: 15.09.2026 — 15.06.2027)</td>
+            <td>Öğrenci, dijital güvenlik ile ilgili verilen 1. basamak görevini 4/5 denemede bağımsız tamamlar.</td>
+            <td>4/5 (%80)</td>
+            <td>Doğrudan öğretim, model olma</td>
+            <td>Ders kitabı, çalışma kâğıdı, somut materyal, görsel ipucu</td>
+            <td>15.09.2026</td>
+            <td>15.12.2026</td>
+            <td>Ölçüt bağımlı kayıt</td>
+            <td>Gözlem ve çalışma örneği</td>
+            <td>1. dönem sonu</td>
+          </tr>
+          <tr>
+            <td>Öğrenci, dijital güvenlik ile ilgili verilen 2. basamak görevini 4/5 denemede bağımsız tamamlar.</td>
+            <td>4/5 (%80)</td>
+            <td>İpucunun giderek azaltılması</td>
+            <td>Ders kitabı, çalışma kâğıdı, somut materyal, görsel ipucu</td>
+            <td>15.12.2026</td>
+            <td>15.03.2027</td>
+            <td>Ölçüt bağımlı kayıt</td>
+            <td>Gözlem ve çalışma örneği</td>
+            <td>2. dönem başı</td>
+          </tr>
+          <tr>
+            <td>Öğrenci, dijital güvenlik ile ilgili verilen 3. basamak görevini 4/5 denemede bağımsız tamamlar.</td>
+            <td>4/5 (%80)</td>
+            <td>Bağımsız deneme, pekiştireç</td>
+            <td>Ders kitabı, çalışma kâğıdı, somut materyal, görsel ipucu</td>
+            <td>15.03.2027</td>
+            <td>15.06.2027</td>
+            <td>Ölçüt bağımlı kayıt</td>
+            <td>Gözlem ve çalışma örneği</td>
+            <td>Yıl sonu</td>
+          </tr>
+
+          <!-- UDA 4 -->
+          <tr>
+            <td rowspan="3">5. sınıf Bilişim Teknolojileri ve Yazılım dersinde öğrencinin basit üretim becerisini öğretim yılı sonunda bağımsız kullanması. (UDA: 15.09.2026 — 15.06.2027)</td>
+            <td>Öğrenci, basit üretim ile ilgili verilen 1. basamak görevini 4/5 denemede bağımsız tamamlar.</td>
+            <td>4/5 (%80)</td>
+            <td>Doğrudan öğretim, model olma</td>
+            <td>Ders kitabı, çalışma kâğıdı, somut materyal, görsel ipucu</td>
+            <td>15.09.2026</td>
+            <td>15.12.2026</td>
+            <td>Ölçüt bağımlı kayıt</td>
+            <td>Gözlem ve çalışma örneği</td>
+            <td>1. dönem sonu</td>
+          </tr>
+          <tr>
+            <td>Öğrenci, basit üretim ile ilgili verilen 2. basamak görevini 4/5 denemede bağımsız tamamlar.</td>
+            <td>4/5 (%80)</td>
+            <td>İpucunun giderek azaltılması</td>
+            <td>Ders kitabı, çalışma kâğıdı, somut materyal, görsel ipucu</td>
+            <td>15.12.2026</td>
+            <td>15.03.2027</td>
+            <td>Ölçüt bağımlı kayıt</td>
+            <td>Gözlem ve çalışma örneği</td>
+            <td>2. dönem başı</td>
+          </tr>
+          <tr>
+            <td>Öğrenci, basit üretim ile ilgili verilen 3. basamak görevini 4/5 denemede bağımsız tamamlar.</td>
+            <td>4/5 (%80)</td>
+            <td>Bağımsız deneme, pekiştireç</td>
+            <td>Ders kitabı, çalışma kâğıdı, somut materyal, görsel ipucu</td>
+            <td>15.03.2027</td>
+            <td>15.06.2027</td>
+            <td>Ölçüt bağımlı kayıt</td>
+            <td>Gözlem ve çalışma örneği</td>
+            <td>Yıl sonu</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- SAYFA 5: IV - BEP GELİŞTİRME BİRİMİ VE ONAY -->
+    <section class="page">
+      <div class="section-title">IV – BEP GELİŞTİRME BİRİMİ ÜYELERİ VE ONAY</div>
+      <table>
+        <thead>
+          <tr>
+            <th style="width:45%;">Görevi / Unvanı</th>
+            <th style="width:35%;">Adı Soyadı</th>
+            <th style="width:20%;">İmza</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Müdür / müdür yardımcısı (BEP geliştirme birim başkanı)</td>
+            <td><span class="dyn" data-bind="uye_baskan" data-placeholder="[AD SOYAD]"></span></td>
+            <td style="height:32px;"></td>
+          </tr>
+          <tr>
+            <td>Öğrencinin velisi (anne/baba/yasal vasi)</td>
+            <td><span class="dyn" data-bind="uye_veli" data-placeholder="[AD SOYAD]"></span></td>
+            <td style="height:32px;"></td>
+          </tr>
+          <tr>
+            <td>Öğrencinin sınıf öğretmeni</td>
+            <td><span class="dyn" data-bind="uye_sinif" data-placeholder="[AD SOYAD]"></span></td>
+            <td style="height:32px;"></td>
+          </tr>
+          <tr>
+            <td>Bilişim Teknolojileri ve Yazılım alan öğretmeni</td>
+            <td><span class="dyn" data-bind="uye_bilisim" data-placeholder="[AD SOYAD]"></span></td>
+            <td style="height:32px;"></td>
+          </tr>
+          <tr>
+            <td>Rehber öğretmen / psikolojik danışman</td>
+            <td><span class="dyn" data-bind="uye_rehber" data-placeholder="[AD SOYAD]"></span></td>
+            <td style="height:32px;"></td>
+          </tr>
+          <tr>
+            <td>Özel eğitim öğretmeni (varsa)</td>
+            <td><span class="dyn" data-bind="uye_ozelegitim" data-placeholder="[AD SOYAD]"></span></td>
+            <td style="height:32px;"></td>
+          </tr>
+          <tr>
+            <td>Özel eğitim değerlendirme kurulundan üye (varsa)</td>
+            <td><span class="dyn" data-bind="uye_kurul" data-placeholder="[AD SOYAD]"></span></td>
+            <td style="height:32px;"></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="sign-box">
+        <div class="sign-inner">
+          <div><strong>UYGUNDUR</strong></div>
+          <div>Tarih: <span class="dyn" data-bind="onay_tarih" data-placeholder="…/…/20…"></span></div>
+          <div style="margin-top:10px;">Okul müdürü: <span class="dyn" data-bind="okul_muduru" data-placeholder="[AD SOYAD]"></span></div>
+          <div style="margin-top:28px; font-size:8.5pt; color:#475569;">(İmza / Mühür)</div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+<script>
+  const inputs = document.querySelectorAll('.sidebar input[data-target]');
+
+  function syncField(input) {
+    const key = input.getAttribute('data-target');
+    const val = input.value.trim();
+    document.querySelectorAll(`.dyn[data-bind="${key}"]`).forEach(el => {
+      el.textContent = val;
+    });
+  }
+
+  inputs.forEach(input => {
+    input.addEventListener('input', () => syncField(input));
+  });
+
+  function clearAll() {
+    if (!confirm('Tüm girilen alanlar temizlensin mi?')) return;
+    inputs.forEach(input => {
+      input.value = '';
+      syncField(input);
+    });
+  }
+</script>
+</body>
+</html>
