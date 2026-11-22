@@ -158,6 +158,7 @@
   .page.landscape {
     width: 297mm;
     min-height: 210mm;
+    padding: 10mm 12mm;
   }
 
   h1, h2, h3 { margin: 0; }
@@ -170,8 +171,8 @@
 
   .cover-box {
     border: 2px solid #000;
-    padding: 28px 22px;
-    min-height: 260mm;
+    padding: 24px 22px;
+    min-height: 266mm;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
@@ -179,12 +180,20 @@
 
   .cover-title {
     text-align: center;
-    margin-top: 20px;
+    margin-top: 10px;
   }
 
   .cover-title .meb { font-size: 14pt; font-weight: bold; }
-  .cover-title .main { font-size: 18pt; font-weight: bold; margin: 24px 0 12px 0; }
+  .cover-title .main { font-size: 18pt; font-weight: bold; margin: 20px 0 10px 0; }
   .cover-title .sub { font-size: 12pt; font-weight: 600; }
+
+  .cover-logo {
+    display: block;
+    margin: 18px auto 0 auto;
+    max-width: 130px;
+    max-height: 130px;
+    object-fit: contain;
+  }
 
   .cover-note {
     border: 1px dashed #64748b;
@@ -216,6 +225,16 @@
   .cover-table td {
     padding: 10px;
     font-size: 11pt;
+  }
+
+  /* Yatay Plan Tablosu Sığdırma Ayarları */
+  .plan-table {
+    font-size: 7.5pt;
+    line-height: 1.22;
+    margin-bottom: 0;
+  }
+  .plan-table th, .plan-table td {
+    padding: 3.5px 5px;
   }
 
   .section-title {
@@ -261,7 +280,17 @@
     line-height: 1.6;
   }
 
-  /* Yazdırma ve PDF Ayarları */
+  /* Yazdırma ve PDF Ayarları (Dikey ve Yatay Sayfa Ayrımı) */
+  @page {
+    size: A4 portrait;
+    margin: 8mm;
+  }
+
+  @page landscape_page {
+    size: A4 landscape;
+    margin: 7mm;
+  }
+
   @media print {
     body {
       display: block;
@@ -281,16 +310,31 @@
       width: 100%;
       min-height: auto;
       page-break-after: always;
-      padding: 8mm;
+      padding: 4mm;
+    }
+    .page.landscape {
+      page: landscape_page;
+      width: 100%;
+      min-height: auto;
+      padding: 2mm;
     }
     .page:last-child {
       page-break-after: auto;
+    }
+    .cover-box {
+      min-height: 270mm;
+    }
+    .plan-table {
+      font-size: 7pt;
+      line-height: 1.15;
+    }
+    .plan-table th, .plan-table td {
+      padding: 2.5px 4px;
     }
     .dyn {
       background-color: transparent !important;
       padding: 0;
     }
-    /* Boş bırakılan alanların PDF'te tamamen boş görünmesi */
     .dyn:empty::before {
       content: "" !important;
     }
@@ -447,6 +491,7 @@
           <div class="main">BİREYSELLEŞTİRİLMİŞ EĞİTİM PROGRAMI DOSYASI</div>
           <div class="sub">2026-2027 Eğitim ve Öğretim Yılı · 5. sınıf Bilişim Teknolojileri ve Yazılım</div>
           <div style="margin-top:8px; font-size:10.5pt;">Türkiye Yüzyılı Maarif Modeli (temel eğitim)</div>
+          <img class="cover-logo" src="https://raw.githubusercontent.com/rayilmazan/rayilmazan.github.io/refs/heads/main/meblogo.png" alt="MEB Logo">
         </div>
 
         <div class="cover-note">
@@ -625,25 +670,25 @@
       <p class="footnote">** Öğrencinin davranış problemi varsa davranışların azaltılmasına yönelik davranış değiştirme programı ayrıca hazırlanır.</p>
     </section>
 
-    <!-- SAYFA 4: III - BİREYSELLEŞTİRİLMİŞ EĞİTİM PLANI -->
-    <section class="page">
-      <div class="section-title">III — BİREYSELLEŞTİRİLMİŞ EĞİTİM PLANI · Bilişim Teknolojileri ve Yazılım · 2026-2027</div>
-      <div style="border:1px solid #000; border-bottom:none; padding:5px 7px; font-size:8.5pt; background:#f8fafc;">
+    <!-- SAYFA 4: III - BİREYSELLEŞTİRİLMİŞ EĞİTİM PLANI (YATAY SAYFA) -->
+    <section class="page landscape">
+      <div class="section-title" style="margin-top:0;">III — BİREYSELLEŞTİRİLMİŞ EĞİTİM PLANI · Bilişim Teknolojileri ve Yazılım · 2026-2027</div>
+      <div style="border:1px solid #000; border-bottom:none; padding:4px 6px; font-size:8pt; background:#f8fafc;">
         Uzun dönemli amaçlar BEP süresi içindedir (15.09.2026 — 15.06.2027). Kısa dönemli amaçlar bu süreyi 1. dönem, ara dönem ve yıl sonu basamaklarına böler; son KDA BEP bitiş tarihiyle biter.
       </div>
-      <table style="font-size:8pt;">
+      <table class="plan-table">
         <thead>
           <tr>
             <th style="width:17%;">Uzun dönemli amaç</th>
             <th style="width:17%;">Kısa dönemli amaç</th>
-            <th style="width:7%;">Ölçüt</th>
+            <th style="width:6%;">Ölçüt</th>
             <th style="width:11%;">Yöntem ve teknik</th>
-            <th style="width:11%;">Materyal</th>
-            <th style="width:8%;">Başlama</th>
-            <th style="width:8%;">Bitiş</th>
+            <th style="width:12%;">Materyal</th>
+            <th style="width:7%;">Başlama</th>
+            <th style="width:7%;">Bitiş</th>
             <th style="width:8%;">Ölçme-değ.</th>
             <th style="width:8%;">Değ. yöntemi</th>
-            <th style="width:5%;">Değ. tarihi</th>
+            <th style="width:7%;">Değ. tarihi</th>
           </tr>
         </thead>
         <tbody>
@@ -658,7 +703,7 @@
             <td>15.12.2026</td>
             <td>Ölçüt bağımlı kayıt</td>
             <td>Gözlem ve çalışma örneği</td>
-            <td>1. dönem sonu</td>
+            <td>1. dönem sonu, ilgili ders saati</td>
           </tr>
           <tr>
             <td>Öğrenci, araç kullanımı ile ilgili verilen 2. basamak görevini 4/5 denemede bağımsız tamamlar.</td>
@@ -669,7 +714,7 @@
             <td>15.03.2027</td>
             <td>Ölçüt bağımlı kayıt</td>
             <td>Gözlem ve çalışma örneği</td>
-            <td>2. dönem başı</td>
+            <td>2. dönem başı, ilgili ders saati</td>
           </tr>
           <tr>
             <td>Öğrenci, araç kullanımı ile ilgili verilen 3. basamak görevini 4/5 denemede bağımsız tamamlar.</td>
@@ -680,7 +725,7 @@
             <td>15.06.2027</td>
             <td>Ölçüt bağımlı kayıt</td>
             <td>Gözlem ve çalışma örneği</td>
-            <td>Yıl sonu</td>
+            <td>Yıl sonu / BEP bitiş haftası</td>
           </tr>
 
           <!-- UDA 2 -->
@@ -694,7 +739,7 @@
             <td>15.12.2026</td>
             <td>Ölçüt bağımlı kayıt</td>
             <td>Gözlem ve çalışma örneği</td>
-            <td>1. dönem sonu</td>
+            <td>1. dönem sonu, ilgili ders saati</td>
           </tr>
           <tr>
             <td>Öğrenci, adım adım yönerge ile ilgili verilen 2. basamak görevini 4/5 denemede bağımsız tamamlar.</td>
@@ -705,7 +750,7 @@
             <td>15.03.2027</td>
             <td>Ölçüt bağımlı kayıt</td>
             <td>Gözlem ve çalışma örneği</td>
-            <td>2. dönem başı</td>
+            <td>2. dönem başı, ilgili ders saati</td>
           </tr>
           <tr>
             <td>Öğrenci, adım adım yönerge ile ilgili verilen 3. basamak görevini 4/5 denemede bağımsız tamamlar.</td>
@@ -716,7 +761,7 @@
             <td>15.06.2027</td>
             <td>Ölçüt bağımlı kayıt</td>
             <td>Gözlem ve çalışma örneği</td>
-            <td>Yıl sonu</td>
+            <td>Yıl sonu / BEP bitiş haftası</td>
           </tr>
 
           <!-- UDA 3 -->
@@ -730,7 +775,7 @@
             <td>15.12.2026</td>
             <td>Ölçüt bağımlı kayıt</td>
             <td>Gözlem ve çalışma örneği</td>
-            <td>1. dönem sonu</td>
+            <td>1. dönem sonu, ilgili ders saati</td>
           </tr>
           <tr>
             <td>Öğrenci, dijital güvenlik ile ilgili verilen 2. basamak görevini 4/5 denemede bağımsız tamamlar.</td>
@@ -741,7 +786,7 @@
             <td>15.03.2027</td>
             <td>Ölçüt bağımlı kayıt</td>
             <td>Gözlem ve çalışma örneği</td>
-            <td>2. dönem başı</td>
+            <td>2. dönem başı, ilgili ders saati</td>
           </tr>
           <tr>
             <td>Öğrenci, dijital güvenlik ile ilgili verilen 3. basamak görevini 4/5 denemede bağımsız tamamlar.</td>
@@ -752,7 +797,7 @@
             <td>15.06.2027</td>
             <td>Ölçüt bağımlı kayıt</td>
             <td>Gözlem ve çalışma örneği</td>
-            <td>Yıl sonu</td>
+            <td>Yıl sonu / BEP bitiş haftası</td>
           </tr>
 
           <!-- UDA 4 -->
@@ -766,7 +811,7 @@
             <td>15.12.2026</td>
             <td>Ölçüt bağımlı kayıt</td>
             <td>Gözlem ve çalışma örneği</td>
-            <td>1. dönem sonu</td>
+            <td>1. dönem sonu, ilgili ders saati</td>
           </tr>
           <tr>
             <td>Öğrenci, basit üretim ile ilgili verilen 2. basamak görevini 4/5 denemede bağımsız tamamlar.</td>
@@ -777,7 +822,7 @@
             <td>15.03.2027</td>
             <td>Ölçüt bağımlı kayıt</td>
             <td>Gözlem ve çalışma örneği</td>
-            <td>2. dönem başı</td>
+            <td>2. dönem başı, ilgili ders saati</td>
           </tr>
           <tr>
             <td>Öğrenci, basit üretim ile ilgili verilen 3. basamak görevini 4/5 denemede bağımsız tamamlar.</td>
@@ -788,7 +833,7 @@
             <td>15.06.2027</td>
             <td>Ölçüt bağımlı kayıt</td>
             <td>Gözlem ve çalışma örneği</td>
-            <td>Yıl sonu</td>
+            <td>Yıl sonu / BEP bitiş haftası</td>
           </tr>
         </tbody>
       </table>
