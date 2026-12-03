@@ -26,322 +26,352 @@
 
     <style>
         :root {
-            --greeble-bg: #8c96a3; 
-            --greeble-panel: #d1d5db; 
-            --greeble-dark: #090e17; 
-            --silver-metal: #aeb6c1; 
-            --silver-dark: #475569; 
-            --rust-metal: #8b7355; 
-            --accent-green: #22c55e;
-            --accent-green-dark: #166534;
-            --accent-glow: rgba(34, 197, 94, 0.4);
-            --text-main: #0f172a;
-            --text-screen: #4ade80; 
-            --tech-border: #64748b;
+            --bg-dark: #060908;
+            --terminal-bg: #0b100e;
+            --terminal-header: #131c18;
+            --term-green: #00ff41;
+            --term-green-dim: rgba(0, 255, 65, 0.15);
+            --flipper-orange: #ff8200;
+            --flipper-orange-dim: rgba(255, 130, 0, 0.15);
+            --border-color: #1f3328;
+            --text-muted: #6e8b7a;
         }
 
         * { box-sizing: border-box; margin: 0; padding: 0; }
 
         body {
-            background-color: var(--greeble-bg);
-            color: var(--text-main);
-            font-family: 'Courier New', Courier, monospace;
+            background-color: var(--bg-dark);
+            color: var(--term-green);
+            font-family: 'JetBrains Mono', 'Fira Code', 'Courier New', Courier, monospace;
             padding: 20px;
             display: flex;
             justify-content: center;
             align-items: center;
             min-height: 100vh;
             background-image: 
-                linear-gradient(rgba(0,0,0,0.08) 1px, transparent 1px),
-                linear-gradient(90deg, rgba(0,0,0,0.08) 1px, transparent 1px);
-            background-size: 20px 20px;
-        }
-
-        .chassis {
-            max-width: 800px;
-            width: 100%;
-            background: linear-gradient(135deg, #e2e8f0 0%, #94a3b8 100%);
-            border: 2px solid #1e293b;
-            border-top: 4px solid #ffffff;
-            border-left: 4px solid #ffffff;
-            border-right: 4px solid #475569;
-            border-bottom: 4px solid #475569;
-            border-radius: 4px;
-            padding: 25px;
+                radial-gradient(rgba(0, 255, 65, 0.06) 1px, transparent 0);
+            background-size: 24px 24px;
             position: relative;
-            box-shadow: 10px 25px 45px rgba(0,0,0,0.4), inset 0 0 40px rgba(0,0,0,0.05);
-            display: flex;
-            flex-direction: column;
-            gap: 20px;
+            overflow-x: hidden;
         }
 
-        .chassis::before, .chassis::after, .rivet-tr, .rivet-bl {
-            content: ""; position: absolute; width: 12px; height: 12px;
-            background: radial-gradient(circle, var(--rust-metal) 0%, #333 60%, #111 100%);
-            border-radius: 50%;
-            box-shadow: inset 1px 1px 2px #fff, 1px 1px 5px rgba(0,0,0,0.7);
+        /* Hafif CRT / LCD Ekran Tarama Çizgisi Efekti */
+        body::after {
+            content: "";
+            position: fixed;
+            inset: 0;
+            background: linear-gradient(
+                rgba(18, 16, 16, 0) 50%, 
+                rgba(0, 0, 0, 0.25) 50%
+            );
+            background-size: 100% 4px;
+            pointer-events: none;
+            z-index: 10;
         }
-        .chassis::before { top: 15px; left: 15px; }
-        .chassis::after { bottom: 15px; right: 15px; }
-        .rivet-tr { position: absolute; top: 15px; right: 15px; }
-        .rivet-bl { position: absolute; bottom: 15px; left: 15px; }
 
-        .greeble-top-bar {
+        .terminal-window {
+            max-width: 760px;
+            width: 100%;
+            background: var(--terminal-bg);
+            border: 1px solid var(--term-green);
+            border-radius: 6px;
+            box-shadow: 0 0 25px rgba(0, 255, 65, 0.12), inset 0 0 20px rgba(0, 0, 0, 0.8);
+            overflow: hidden;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Üst Terminal / Flipper Durum Çubuğu */
+        .terminal-top-bar {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            background: var(--silver-metal);
-            border: 1px solid var(--tech-border);
-            border-top: 2px solid var(--silver-dark);
-            border-bottom: 1px solid #fff;
-            padding: 8px 12px;
-            font-size: 11px;
+            background: var(--terminal-header);
+            border-bottom: 1px solid var(--border-color);
+            padding: 10px 16px;
+            font-size: 12px;
+            letter-spacing: 1px;
+        }
+
+        .window-controls {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 2px;
+            border: 1px solid var(--term-green);
+        }
+        .dot.orange { border-color: var(--flipper-orange); background: var(--flipper-orange); }
+        .dot.green { background: var(--term-green); }
+
+        .session-title {
+            color: var(--text-muted);
+            margin-left: 8px;
             font-weight: bold;
-            color: #0f172a;
-            letter-spacing: 2px;
-            box-shadow: inset 2px 2px 8px rgba(0,0,0,0.15);
         }
 
         .status-badge {
             display: flex;
             align-items: center;
-            gap: 8px;
-            background: var(--greeble-dark);
-            color: var(--accent-green);
-            padding: 4px 10px;
-            border-radius: 2px;
-            border: 1px solid var(--silver-dark);
+            gap: 6px;
+            color: var(--flipper-orange);
+            font-size: 11px;
+            font-weight: bold;
+            background: var(--flipper-orange-dim);
+            border: 1px solid var(--flipper-orange);
+            padding: 2px 8px;
+            border-radius: 3px;
         }
 
-        .status-dot {
-            width: 8px;
-            height: 8px;
-            background-color: var(--accent-green);
+        .pulse-dot {
+            width: 6px;
+            height: 6px;
+            background: var(--flipper-orange);
             border-radius: 50%;
-            box-shadow: 0 0 8px var(--accent-green);
-            animation: pulse 2s infinite;
+            animation: blink 1.2s infinite;
         }
 
-        @keyframes pulse { 0% { opacity: 0.4; } 50% { opacity: 1; } 100% { opacity: 0.4; } }
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.2; }
+        }
 
-        /* HEADER: LOGO VE YAZI SOLDA, SAĞDA USED FUTURE GREEBLE PANELİ */
-        .brand-header-seamless {
+        /* Ana Terminal İçeriği */
+        .terminal-body {
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+
+        .prompt-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 10px;
+        }
+
+        .prompt-user { color: var(--term-green); font-weight: bold; }
+        .prompt-path { color: var(--flipper-orange); }
+
+        /* Profil Üst Kartı (Logo + Sistem Bilgisi) */
+        .profile-header {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            padding: 20px;
-            background: linear-gradient(to right, #cbd5e1, #94a3b8);
-            border: 2px dashed var(--silver-dark);
-            border-radius: 3px;
-            box-shadow: inset 0 0 20px rgba(0,0,0,0.15);
             gap: 20px;
+            padding: 16px;
+            border: 1px dashed var(--border-color);
+            background: rgba(0, 255, 65, 0.02);
+            border-radius: 4px;
         }
 
-        .brand-left-group {
+        .brand-left {
             display: flex;
-            flex-direction: column;
-            align-items: flex-start;
-            gap: 10px;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .logo-frame {
+            padding: 6px;
+            border: 1px solid var(--flipper-orange);
+            background: #040705;
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
         }
 
         .logo-seamless {
-            max-width: 96px; /* %70 küçültülmüş logo */
-            width: 100%;
-            height: auto;
+            width: 64px;
+            height: 64px;
             object-fit: contain;
-            filter: drop-shadow(0px 8px 10px rgba(0,0,0,0.45));
-            transition: filter 0.3s ease;
+            filter: drop-shadow(0 0 6px rgba(255, 130, 0, 0.4));
         }
 
         .brand-title {
-            color: #0f172a;
-            font-size: 20px;
-            font-weight: 900;
-            letter-spacing: 6px;
+            color: var(--term-green);
+            font-size: 22px;
+            font-weight: bold;
+            letter-spacing: 3px;
             text-transform: lowercase;
-            text-shadow: 1px 1px 0px #f8fafc, -1px -1px 0px #64748b;
+            text-shadow: 0 0 8px rgba(0, 255, 65, 0.4);
         }
 
-        /* SAĞ TARAFTAKİ USED FUTURE / GREEBLE DIAGNOSTIC PANELİ */
-        .used-future-panel {
-            background: var(--greeble-dark);
-            border: 1px solid var(--tech-border);
-            border-left: 3px solid var(--accent-green);
-            padding: 12px 16px;
-            border-radius: 2px;
-            display: flex;
-            flex-direction: column;
-            gap: 6px;
-            box-shadow: inset 2px 2px 10px rgba(0,0,0,0.9);
-            min-width: 240px;
-        }
-
-        .uf-line {
-            font-size: 9.5px;
-            color: var(--text-screen);
-            text-shadow: 0 0 5px var(--accent-glow);
+        .brand-subtitle {
+            color: var(--flipper-orange);
+            font-size: 11px;
+            margin-top: 4px;
             letter-spacing: 1px;
-            text-transform: uppercase;
         }
 
-        .uf-grid-blocks {
+        /* Sağ Taraftaki Flipper / Neofetch Tarzı Sistem Özeti */
+        .sys-metrics {
+            border-left: 2px solid var(--flipper-orange);
+            padding-left: 14px;
+            font-size: 11px;
+            line-height: 1.7;
+            color: var(--text-muted);
+            min-width: 200px;
+        }
+
+        .sys-metrics span {
+            color: var(--term-green);
+        }
+
+        .signal-bars {
             display: flex;
-            gap: 4px;
-            margin: 3px 0;
+            gap: 3px;
+            margin-top: 4px;
         }
 
-        .uf-block {
-            width: 14px;
-            height: 6px;
-            background: var(--silver-dark);
-            border: 1px solid #000;
+        .bar {
+            width: 12px;
+            height: 5px;
+            background: var(--border-color);
         }
+        .bar.on { background: var(--term-green); box-shadow: 0 0 4px var(--term-green); }
+        .bar.warn { background: var(--flipper-orange); box-shadow: 0 0 4px var(--flipper-orange); }
 
-        .uf-block.active {
-            background: var(--accent-green);
-            box-shadow: 0 0 5px var(--accent-green);
+        /* Biyografi Çıktı Ekranı */
+        .bio-output {
+            background: #050806;
+            border: 1px solid var(--border-color);
+            border-left: 3px solid var(--term-green);
+            padding: 18px;
+            border-radius: 4px;
         }
-
-        .uf-block.warning {
-            background: #eab308;
-        }
-
-        .uf-sub {
-            font-size: 8.5px;
-            color: #94a3b8;
-            letter-spacing: 0.5px;
-        }
-
-        .info-screen {
-            background: var(--greeble-dark);
-            border: 2px solid #0f172a;
-            border-top: 4px solid var(--silver-dark);
-            border-bottom: 1px solid var(--silver-metal);
-            padding: 25px;
-            border-radius: 3px;
-            box-shadow: inset 0px 0px 30px rgba(0,0,0,0.95);
-            display: flex;
-            flex-direction: column;
-            gap: 20px;
-        }
-
-        .info-section {
-            border-bottom: 1px dashed rgba(71, 85, 105, 0.5);
-            padding-bottom: 15px;
-        }
-        
-        .info-section:last-child { border-bottom: none; padding-bottom: 0; }
 
         .section-title {
-            color: var(--silver-metal);
-            font-size: 14px;
+            color: var(--flipper-orange);
+            font-size: 12px;
             text-transform: uppercase;
             letter-spacing: 2px;
             margin-bottom: 10px;
-            display: flex;
-            align-items: center;
-            gap: 10px;
         }
-        
-        .section-title::before { content: ">>"; color: var(--accent-green); }
 
         .section-content {
-            color: var(--text-screen);
+            color: var(--term-green);
             font-size: 15px;
-            line-height: 1.6;
-            text-shadow: 0 0 8px var(--accent-glow);
-            padding-left: 25px;
-            border-left: 2px solid var(--accent-green-dark);
+            line-height: 1.7;
+            text-shadow: 0 0 6px rgba(0, 255, 65, 0.35);
         }
 
-        .footer-greeble-strip { display: flex; align-items: center; gap: 12px; margin-top: 5px; }
-
-        .safe-stripe {
-            flex-grow: 1;
-            height: 12px;
-            border-radius: 2px;
-            background: repeating-linear-gradient(45deg, var(--accent-green-dark), var(--accent-green-dark) 12px, #0f172a 12px, #0f172a 24px);
-            border: 2px solid #334155; 
-            box-shadow: inset 0 0 6px rgba(0,0,0,0.8);
+        .cursor {
+            display: inline-block;
+            width: 9px;
+            height: 16px;
+            background: var(--term-green);
+            vertical-align: middle;
+            margin-left: 4px;
+            animation: blink 1s step-end infinite;
         }
 
-        .greeble-box-mini {
-            background: #cbd5e1;
-            border: 1px solid var(--silver-dark);
-            padding: 5px 12px;
+        /* Alt Durum Çubuğu (Tmux / Flipper Footer) */
+        .terminal-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: var(--terminal-header);
+            border-top: 1px solid var(--border-color);
+            padding: 8px 16px;
             font-size: 11px;
-            color: #0f172a;
-            font-weight: 900;
-            letter-spacing: 2px;
-            box-shadow: inset 1px 1px 3px rgba(255,255,255,0.7), 2px 2px 5px rgba(0,0,0,0.2);
+            color: var(--text-muted);
+        }
+
+        .footer-tag {
+            background: var(--term-green);
+            color: #000;
+            font-weight: bold;
+            padding: 2px 6px;
+            border-radius: 2px;
         }
 
         @media (max-width: 650px) {
-            .chassis { padding: 15px; gap: 15px; }
-            .brand-header-seamless { flex-direction: column; align-items: flex-start; }
-            .used-future-panel { width: 100%; min-width: auto; }
-            .logo-seamless { max-width: 70px; }
-            .info-screen { padding: 15px; }
-            .section-content { font-size: 13px; padding-left: 15px; }
-            .greeble-top-bar span:first-child { display: none; }
+            .profile-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            .sys-metrics {
+                border-left: none;
+                border-top: 1px dashed var(--border-color);
+                padding-left: 0;
+                padding-top: 12px;
+                width: 100%;
+            }
+            .session-title { display: none; }
         }
     </style>
 </head>
 <body>
 
-<main class="chassis">
-    <div class="rivet-tr"></div>
-    <div class="rivet-bl"></div>
-
-    <header class="greeble-top-bar">
-        <span>DATA_CORE // ID: Y0-8086</span>
+<main class="terminal-window">
+    <header class="terminal-top-bar">
+        <div class="window-controls">
+            <span class="dot orange"></span>
+            <span class="dot green"></span>
+            <span class="dot"></span>
+            <span class="session-title">root@rayilmazan:~# ./init_profile.sh</span>
+        </div>
         <div class="status-badge">
-            <div class="status-dot"></div>
-            <span>DATA_LINK_ACTIVE</span>
+            <span class="pulse-dot"></span>
+            <span>SYS_ONLINE</span>
         </div>
     </header>
 
-    <!-- LOGO, YAZI VE SAĞ TARAF İÇİN USED FUTURE GREEBLE PANELİ -->
-    <section class="brand-header-seamless">
-        <div class="brand-left-group">
-            <img class="logo-seamless" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgjuHHeW2yGyioXYs_tbqTZPycZepELdRoSkw27u-5c-JNkKfVEJeJc5IfjjthORoWO8SH0q-0SsBPnpqavqVOxo2YGQux-vvs-eX7tET6xCTFicTu7knKLQU87HmmHeVtV-JgHp4IUGa7X2C6VqqeDq_VxMo9i_RW7NVW9D0Zj-Jx9mG12-thiClb2z4AA/s1600/buyuklogom.png" alt="rayılmazan logo">
-            <h1 class="brand-title">rayılmazan</h1>
-        </div>
-        
-        <!-- Used Future Tarzı Sağ Panel / Greeble Blok -->
-        <div class="used-future-panel">
-            <div class="uf-line">SYS_CHASSIS: ACTIVE</div>
-            <div class="uf-grid-blocks">
-                <div class="uf-block active"></div>
-                <div class="uf-block active"></div>
-                <div class="uf-block warning"></div>
-                <div class="uf-block active"></div>
+    <div class="terminal-body">
+        <!-- Üst Kimlik ve Donanım Özeti -->
+        <section>
+            <div class="prompt-line">
+                <span class="prompt-user">rayilmazan@linux</span>:<span class="prompt-path">~/identity</span>$ neofetch --minimal
             </div>
-            <div class="uf-line">NODE: SECTOR_07</div>
-            <div class="uf-sub">STATUS: SECURE // 99.8%</div>
-        </div>
-    </section>
 
-    <article class="info-screen">
-        <div class="info-section">
-            <h2 class="section-title">HAKKIMDA / BİYOGRAFİ</h2>
-            <p class="section-content">
-                rayılmazan asıl adı Ramazan YILMAZ mesleği Eğitimci, Bilgisayar Ve Öğretim Teknolojileri Öğretmeni.
-            </p>
-        </div>
+            <div class="profile-header">
+                <div class="brand-left">
+                    <div class="logo-frame">
+                        <img class="logo-seamless" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgjuHHeW2yGyioXYs_tbqTZPycZepELdRoSkw27u-5c-JNkKfVEJeJc5IfjjthORoWO8SH0q-0SsBPnpqavqVOxo2YGQux-vvs-eX7tET6xCTFicTu7knKLQU87HmmHeVtV-JgHp4IUGa7X2C6VqqeDq_VxMo9i_RW7NVW9D0Zj-Jx9mG12-thiClb2z4AA/s1600/buyuklogom.png" alt="rayılmazan logo">
+                    </div>
+                    <div>
+                        <h1 class="brand-title">rayılmazan</h1>
+                        <div class="brand-subtitle">[UID: 1000 // ROLE: EDUCATOR]</div>
+                    </div>
+                </div>
 
-        <div class="info-section">
-            <h2 class="section-title">İLETİŞİM / AĞ BİLGİSİ</h2>
-            <p class="section-content">
-                Mail adresinden iletişime geçebilirsiniz.Sosyal medyayı kullanmıyor.
-            </p>
-        </div>
-    </article>
+                <div class="sys-metrics">
+                    <div>HOST: <span>SECTOR_07</span></div>
+                    <div>KERNEL: <span>BÖTE-EDU_x64</span></div>
+                    <div>STATUS: <span>VERIFIED (99.8%)</span></div>
+                    <div class="signal-bars">
+                        <div class="bar on"></div>
+                        <div class="bar on"></div>
+                        <div class="bar warn"></div>
+                        <div class="bar on"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
 
-    <footer class="footer-greeble-strip">
-        <div class="greeble-box-mini">SECTOR-7</div>
-        <div class="safe-stripe"></div>
-        <div class="greeble-box-mini">SYS.OK</div>
+        <!-- Biyografi Alanı -->
+        <article>
+            <div class="prompt-line">
+                <span class="prompt-user">rayilmazan@linux</span>:<span class="prompt-path">~/identity</span>$ cat bio.txt
+            </div>
+
+            <div class="bio-output">
+                <h2 class="section-title">&gt; HAKKIMDA / BİYOGRAFİ</h2>
+                <p class="section-content">
+                    rayılmazan asıl adı Ramazan YILMAZ mesleği Eğitimci, Bilgisayar Ve Öğretim Teknolojileri Öğretmeni.<span class="cursor"></span>
+                </p>
+            </div>
+        </article>
+    </div>
+
+    <footer class="terminal-footer">
+        <div><span class="footer-tag">NORMAL</span> &nbsp;UTF-8 | LF</div>
+        <div>[UPTIME: ACTIVE]</div>
     </footer>
 </main>
 
