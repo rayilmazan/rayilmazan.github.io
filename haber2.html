@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Son Dakika Haberleri - 22 Aralık 2026</title>
+  <style>
+    :root {
+      --bg: #121417;
+      --card: #1b1f24;
+      --border: #2a3038;
+      --text: #e6edf3;
+      --muted: #8b949e;
+      --accent: #4f9cf9;
+      --time: #d29922;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding: 20px;
+    }
+    .container { max-width: 860px; margin: 0 auto; }
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 16px;
+    }
+    h1 { font-size: 1.35rem; font-weight: 600; }
+    .meta { font-size: 0.85rem; color: var(--muted); }
+    .meta a { color: var(--accent); text-decoration: none; }
+    .meta a:hover { text-decoration: underline; }
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+    .tab {
+      background: var(--card);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      padding: 6px 12px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 0.85rem;
+    }
+    .tab.active, .tab:hover {
+      color: var(--text);
+      border-color: var(--accent);
+    }
+    #search {
+      flex: 1;
+      min-width: 180px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 6px 12px;
+      border-radius: 6px;
+      font-size: 0.85rem;
+      outline: none;
+    }
+    #search:focus { border-color: var(--accent); }
+    .category-title {
+      font-size: 1rem;
+      color: var(--accent);
+      margin: 20px 0 10px;
+      padding-left: 8px;
+      border-left: 3px solid var(--accent);
+    }
+    details {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      margin-bottom: 8px;
+      transition: border-color 0.15s;
+    }
+    details:hover, details[open] { border-color: #3e4752; }
+    summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 12px 14px;
+      display: flex;
+      gap: 12px;
+      align-items: baseline;
+      font-size: 0.95rem;
+      font-weight: 500;
+    }
+    summary::-webkit-details-marker { display: none; }
+    .time {
+      color: var(--time);
+      font-family: monospace;
+      font-size: 0.85rem;
+      flex-shrink: 0;
+    }
+    .content {
+      padding: 0 14px 12px 62px;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+    .source-link {
+      display: inline-block;
+      margin-top: 8px;
+      font-size: 0.8rem;
+      color: var(--accent);
+      text-decoration: none;
+    }
+    .source-link:hover { text-decoration: underline; }
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <h1>Son Dakika Haberleri</h1>
+        <div class="meta">22 Aralık 2026 • Kaynak: <a href="https://www.memurlar.net/son-dakika-haberler" target="_blank" rel="noopener">memurlar.net</a></div>
+      </div>
+    </header>
+
+    <div class="controls">
+      <button class="tab active" data-cat="Tümü">Tümü</button>
+      <button class="tab" data-cat="Eğitim & Kurumlar">Eğitim & Kurumlar</button>
+      <button class="tab" data-cat="Ekonomi & Piyasalar">Ekonomi & Piyasalar</button>
+      <button class="tab" data-cat="Gündem & Adliye">Gündem & Adliye</button>
+      <button class="tab" data-cat="Spor">Spor</button>
+      <input type="text" id="search" placeholder="Başlıklarda ara...">
+    </div>
+
+    <div id="news-list"></div>
+  </div>
+
+  <script>
+    const SOURCE_URL = "https://www.memurlar.net/son-dakika-haberler";
+    const newsData = [
+      { cat: "Eğitim & Kurumlar", time: "15:46", title: "MEB 1. dönem 2. ortak sınav tarihleri açıklandı", summary: "Millî Eğitim Bakanlığı, 2026-2027 eğitim öğretim yılı 1. dönem 2. ortak yazılı sınav tarihlerini açıkladı. Ortaokul ve lise düzeyindeki sınavlar 4-12 Ocak 2027 tarihleri arasında yapılacak." },
+      { cat: "Eğitim & Kurumlar", time: "14:57", title: "Devlet Arşivleri Başkanlığı, Arşiv Uzmanı alımına Tarih mezunlarını da dahil etmelidir!", summary: "Cumhurbaşkanlığı Devlet Arşivleri Başkanlığı tarafından yayımlanan sözleşmeli personel alım ilanında, arşiv uzmanı pozisyonuna Tarih Öğretmenliği mezunları başvurabilirken Tarih bölümü mezunlarına başvuru hakkı tanınmaması dikkat çekti." },
+      { cat: "Eğitim & Kurumlar", time: "14:05", title: "Danıştay'dan kararını uygulamayan üniversiteye uyarı", summary: "Danıştay, bozma kararını uygulamayan Erciyes Üniversitesinin yeni lüzum-u muhakeme kararını da bozdu, yöneticilerin cezai sorumluluğunu hatırlattı." },
+      { cat: "Eğitim & Kurumlar", time: "13:26", title: "MEB çalışma kitapları EBA'da erişime açıldı", summary: "Milli Eğitim Bakanlığınca Türkiye Yüzyılı Maarif Modeli kapsamında hazırlanan çalışma kitapları, EBA üzerinden öğretmen ve öğrencilerin kullanımına sunuldu." },
+      { cat: "Eğitim & Kurumlar", time: "12:00", title: "Bursa Valiliği'nden okul saldırısı girişimine ilişkin açıklama", summary: "Yıldırım ilçesinde bir okula kesici aletlerle girmeye çalışan ve başka bir okulda öğrenci olduğu belirlenen şüpheli, okul bahçesine giremeden görevli ve emniyet güçlerince engellenerek gözaltına alındı." },
+
+      { cat: "Ekonomi & Piyasalar", time: "15:54", title: "İFM Genel Müdürü Erdem: Türkiye belirsizliği fırsata çevirebilir", summary: "Ekonominin Ufuk Turu 2027 zirvesinde konuşan İFM Genel Müdürü Ahmet İhsan Erdem, Türkiye'nin sağlam temelleri ve konumuyla küresel belirsizlikleri fırsata çevirme potansiyeline sahip olduğunu söyledi." },
+      { cat: "Ekonomi & Piyasalar", time: "15:10", title: "Şimşek'ten emeklilere müjde: İlave maaş artışı geliyor", summary: "Hazine ve Maliye Bakanı Mehmet Şimşek, 2027 yılında mali disiplinden taviz vermeden bütün emeklilerin destekleneceğini ve ilave maaş artışlarıyla alım gücünün güçlendirileceğini belirtti." },
+      { cat: "Ekonomi & Piyasalar", time: "15:09", title: "TÜİK gelir dağılımı verilerini açıkladı", summary: "2026 yılı sonuçlarına göre en yüksek eşdeğer hanehalkı kullanılabilir fert gelirine sahip yüzde 20'lik grubun toplam gelirden aldığı pay yüzde 47,6 olurken, en düşük yüzde 20'lik grubun payı yüzde 6,3 oldu." },
+      { cat: "Ekonomi & Piyasalar", time: "14:26", title: "TikTok, Türkiye GSYH'sine 2,5 milyar dolar brüt katkı sağladı", summary: "Hazırlanan rapora göre TikTok aracılığıyla gerçekleşen faaliyetler Türkiye GSYH'sine 2,5 milyar dolar brüt katkı sağladı ve 33 binin üzerinde tam zamanlı işe eş değer istihdamı destekledi." },
+      { cat: "Ekonomi & Piyasalar", time: "14:03", title: "Kartlı ödemeler kasımda 3 trilyon lirayı aştı", summary: "Kredi, banka ve ön ödemeli kartlarla kasım ayında yapılan ödemelerin toplam tutarı yıllık yüzde 34 artarak 3 trilyon 27,7 milyar liraya ulaştı." },
+      { cat: "Ekonomi & Piyasalar", time: "14:00", title: "\"Bu sene fındıkçı fındığa küstü\": Fiyatlar 340 liradan 130 liraya düştü", summary: "Düzce Ziraat Odası Başkanı Murat Ay, geçen yıl 330-340 liradan satılan fındığın bu yıl 130-140 liraya gerilemesinin üreticiyi küstürdüğünü ve maliyetleri düşürecek destekleme modellerine ihtiyaç olduğunu ifade etti." },
+      { cat: "Ekonomi & Piyasalar", time: "13:12", title: "Asgari ücrette 3. toplantı bugün yapılacak", summary: "Çalışma ve Sosyal Güvenlik Bakanlığı ev sahipliğinde Asgari Ücret Tespit Komisyonu'nun üçüncü toplantısı bugün saat 16.30'da yapılacak." },
+      { cat: "Ekonomi & Piyasalar", time: "13:04", title: "Kacır: “Made in Türkiye”yi kapsamayan “Made in Europe” eksik kalır", summary: "Sanayi ve Teknoloji Bakanı Mehmet Kacır, AB'nin “Made in EU” girişimine tepki göstererek Türkiye'nin üretim ve mühendislik kapasitesinin Avrupa için önemini vurguladı." },
+      { cat: "Ekonomi & Piyasalar", time: "12:51", title: "Şimşek, sermaye çıkışlarının fon krizinden önce başladığını söyledi", summary: "Bakan Şimşek, vatandaşların elindeki altının dolar değerinin 745 milyar dolardan 520 milyar dolara indiğini, 2027'de dezenflasyonun hızlanmasını beklediklerini ifade etti." },
+      { cat: "Ekonomi & Piyasalar", time: "12:49", title: "Yeni Parti Genel Başkanı Özel'den asgari ücret açıklaması", summary: "Özgür Özel, asgari ücretin 35 bin 500 ile 36 bin lira arasında belirlenmesinin planlandığını öne sürerek partisinin talebinin 50 bin 500 lira olduğunu açıkladı." },
+      { cat: "Ekonomi & Piyasalar", time: "11:55", title: "Tarımsal girdi maliyetlerinde artış sürüyor", summary: "Tarımsal girdi kalemlerindeki maliyet artışlarına ilişkin veriler gündemde." },
+
+      { cat: "Gündem & Adliye", time: "16:12", title: "Bünyan'da kadın cinayeti: Eşini keserle vurarak katletti", summary: "Kayseri'nin Bünyan ilçesinde boşanma aşamasındaki eşini öldüren şüpheli gözaltına alındı." },
+      { cat: "Gündem & Adliye", time: "16:02", title: "Sivas'ta kardeş kavgası kanlı bitti: 1 ölü, 1 gözaltı", summary: "Sivas'ta tartıştığı kardeşini bıçaklayarak öldüren ağabey adliyeye sevk edildi." },
+      { cat: "Gündem & Adliye", time: "15:35", title: "Sahte pasaportla böbrek nakli girişimi: 8 şüpheli yakalandı", summary: "Bağcılar ve Beylikdüzü'ndeki iki hastanede sahte pasaportla yasa dışı böbrek nakline aracılık ettikleri değerlendirilen 8 şüpheli gözaltına alındı." },
+      { cat: "Gündem & Adliye", time: "15:32", title: "Güzellik merkezinde çıkan yangın can aldı: 1'i bebek 3 ölü", summary: "Gaziantep'in Şahinbey ilçesinde güzellik merkezi olarak kullanılan ofiste çıkan yangında dumandan etkilenen 1 yaşındaki bebek ile 2 kadın hayatını kaybetti." },
+      { cat: "Gündem & Adliye", time: "14:40", title: "Konya'da bina çökmesi: Can kaybı 2'ye yükseldi", summary: "Konya'da çöken binadan 11 kişi sağ çıkarılmış, 1 kişi hayatını kaybetmişti. Enkaz altındaki son kişinin de hayatını kaybettiği açıklandı." },
+      { cat: "Gündem & Adliye", time: "14:28", title: "Batman'da 67 yıllık kadastro davaları karara bağlandı", summary: "Batman Kadastro Mahkemesi, 1959 ve 1966'da açılan ve 2 bin 498 tarafı ilgilendiren üç kadastro davasını karara bağladı." },
+      { cat: "Gündem & Adliye", time: "13:59", title: "Adalet Bakanı Gürlek, AYM Başkanı İnce'yi ziyaret etti", summary: "Adalet Bakanı Akın Gürlek, Anayasa Mahkemesi Başkanlığı görevine başlayan Muhterem İnce'yi ziyaret etti." },
+      { cat: "Gündem & Adliye", time: "13:56", title: "Tehlikeli sosyal medya akımları: En az 45 çocuk ve genç öldü", summary: "McGill Üniversitesi araştırmacılarının incelediği haberlerde tehlikeli sosyal medya meydan okumalarıyla bağlantılı yaralanma ve ölüm vakaları tespit edildi." },
+      { cat: "Gündem & Adliye", time: "13:18", title: "Sevil Aydar Yıldız, Ceyhan Belediye Başkanı seçildi", summary: "Ceyhan Belediye Meclisi'nde yapılan seçimde mevcut Başkanvekili Sevil Aydar Yıldız 18 oyla belediye başkanı seçildi." },
+      { cat: "Gündem & Adliye", time: "13:05", title: "Talha Sitesi'ndeki çökmede son durum: Bakan Çiftçi açıkladı, 6 kişi gözaltında", summary: "Konya Karatay'daki kısmi çökme sonrası başlatılan adli soruşturma kapsamında 6 kişinin gözaltına alındığı bildirildi." },
+      { cat: "Gündem & Adliye", time: "12:06", title: "Cem Küçük ve Tahir Sarıkaya tahliye edildi", summary: "Davanın ilk duruşmasında tahliye kararı verildi; duruşma 15 Şubat 2027'ye ertelendi." },
+      { cat: "Gündem & Adliye", time: "11:57", title: "Malatya'da öğretim üyesi teras kattan düşerek hayatını kaybetti", summary: "Malatya'nın Battalgazi ilçesinde apartmanın teras katından düştüğü iddia edilen öğretim üyesi Sevinç Tay yaşamını yitirdi." },
+
+      { cat: "Spor", time: "15:13", title: "TFF'de seçim kararı: 19 Haziran", summary: "TFF Başkanı İbrahim Hacıosmanoğlu, genel kurulun 19 Haziran'da yapılacağını duyurdu." },
+      { cat: "Spor", time: "13:25", title: "1 dakikalık forma 2 milyon Euro'ya mal olacak", summary: "Fenerbahçe'de ara transfer dönemi öncesi, bir futbolcunun resmi maçta 1 dakika forma giymesi halinde 2 milyon Euro ek ödeme maddesi gündeme geldi." },
+      { cat: "Spor", time: "13:23", title: "Süper Lig'in en değerli Türk futbolcuları belli oldu", summary: "Transfermarkt, Süper Lig'de forma giyen yerli futbolcuların piyasa değerlerini güncelledi." },
+      { cat: "Spor", time: "13:08", title: "Bursaspor Başkanı'ndan Mert Hakan Yandaş açıklaması", summary: "Bursaspor Başkanı Enes Çelik, transfer ve kongre üyeliği iddialarına açıklık getirdi." }
+    ];
+
+    let activeCat = "Tümü";
+    const listEl = document.getElementById("news-list");
+    const searchEl = document.getElementById("search");
+
+    function render() {
+      const q = searchEl.value.trim().toLocaleLowerCase("tr");
+      listEl.innerHTML = "";
+      const cats = [...new Set(newsData.map(n => n.cat))];
+
+      cats.forEach(cat => {
+        if (activeCat !== "Tümü" && activeCat !== cat) return;
+        const items = newsData.filter(n =>
+          n.cat === cat &&
+          (!q || n.title.toLocaleLowerCase("tr").includes(q) || n.summary.toLocaleLowerCase("tr").includes(q))
+        );
+        if (!items.length) return;
+
+        const heading = document.createElement("h2");
+        heading.className = "category-title";
+        heading.textContent = cat;
+        listEl.appendChild(heading);
+
+        items.forEach(item => {
+          const d = document.createElement("details");
+          d.innerHTML = `
+            <summary>
+              <span class="time">${item.time}</span>
+              <span>${item.title}</span>
+            </summary>
+            <div class="content">
+              <p>${item.summary}</p>
+              <a class="source-link" href="${SOURCE_URL}" target="_blank" rel="noopener">Kaynak sayfayı aç ↗</a>
+            </div>
+          `;
+          listEl.appendChild(d);
+        });
+      });
+    }
+
+    document.querySelectorAll(".tab").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        activeCat = btn.dataset.cat;
+        render();
+      });
+    });
+
+    searchEl.addEventListener("input", render);
+    render();
+  </script>
+</body>
+</html>
