@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A4 JPG Birleştirici (Max 1 MB)</title>
+    <style>
+        :root {
+            --bg: #121212;
+            --surface: #1e1e1e;
+            --border: #333333;
+            --text: #e0e0e0;
+            --accent: #3b82f6;
+            --accent-hover: #2563eb;
+            --success: #10b981;
+            --danger: #ef4444;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, sans-serif; }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1000px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 24px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+
+        h1 { font-size: 1.5rem; margin-bottom: 6px; color: #fff; }
+        p.subtitle { font-size: 0.9rem; color: #9ca3af; margin-bottom: 20px; }
+
+        .controls {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-bottom: 20px;
+            background: #262626;
+            padding: 15px;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+        }
+
+        .control-group { display: flex; flex-direction: column; gap: 6px; }
+        label { font-size: 0.85rem; color: #d1d5db; font-weight: 600; }
+
+        select, input[type="number"], input[type="file"] {
+            background: var(--surface);
+            color: #fff;
+            border: 1px solid #444;
+            padding: 8px 10px;
+            border-radius: 6px;
+            font-size: 0.9rem;
+        }
+
+        .upload-area {
+            border: 2px dashed #555;
+            border-radius: 8px;
+            padding: 30px;
+            text-align: center;
+            cursor: pointer;
+            margin-bottom: 20px;
+            transition: border-color 0.2s, background 0.2s;
+        }
+
+        .upload-area:hover { border-color: var(--accent); background: rgba(59, 130, 246, 0.05); }
+        .upload-area input { display: none; }
+
+        .thumbnails {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .thumb {
+            width: 110px;
+            background: #141414;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            padding: 6px;
+            text-align: center;
+            position: relative;
+        }
+
+        .thumb img {
+            width: 100%;
+            height: 130px;
+            object-fit: cover;
+            border-radius: 4px;
+            margin-bottom: 4px;
+        }
+
+        .thumb span { font-size: 0.75rem; color: #aaa; display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+        .thumb .remove-btn {
+            position: absolute;
+            top: -6px;
+            right: -6px;
+            background: var(--danger);
+            color: #fff;
+            border: none;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 12px;
+            line-height: 20px;
+        }
+
+        .actions { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-bottom: 20px; }
+
+        button {
+            background: var(--accent);
+            color: #fff;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        button:hover { background: var(--accent-hover); }
+        button:disabled { background: #444; cursor: not-allowed; }
+        button.download { background: var(--success); }
+        button.clear { background: #4b5563; }
+
+        .status-box {
+            padding: 12px 15px;
+            border-radius: 6px;
+            background: #18181b;
+            border: 1px solid var(--border);
+            font-size: 0.9rem;
+            margin-bottom: 15px;
+            display: none;
+        }
+
+        .preview-container {
+            width: 100%;
+            overflow: auto;
+            background: #0a0a0a;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 15px;
+            text-align: center;
+            display: none;
+        }
+
+        .preview-container img {
+            max-width: 100%;
+            max-height: 550px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.8);
+            background: #fff;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>A4 JPG Belge Birleştirici</h1>
+    <p class="subtitle">2'li veya 4'lü A4 JPG belgelerini netliği koruyarak birleştirir ve otomatik olarak 1 MB altına sıkıştırır.</p>
+
+    <div class="controls">
+        <div class="control-group">
+            <label for="layout">Yerleşim Düzeni</label>
+            <select id="layout">
+                <option value="2-row">2'li Yan Yana (2 x 1)</option>
+                <option value="4-row">4'lü Yan Yana (4 x 1)</option>
+                <option value="4-grid">4'lü Izgara (2 x 2)</option>
+            </select>
+        </div>
+
+        <div class="control-group">
+            <label for="gap">Belgeler Arası Boşluk (px)</label>
+            <input type="number" id="gap" value="20" min="0" max="200">
+        </div>
+
+        <div class="control-group">
+            <label for="maxSizeKB">Maksimum Dosya Boyutu (KB)</label>
+            <input type="number" id="maxSizeKB" value="990" min="100" max="5000">
+        </div>
+    </div>
+
+    <div class="upload-area" id="dropZone" onclick="document.getElementById('fileInput').click()">
+        <input type="file" id="fileInput" accept="image/jpeg, image/jpg, image/png" multiple>
+        <p style="font-size: 1.05rem; margin-bottom: 6px;">📁 JPG Belgelerini Seçmek İçin Tıklayın veya Buraya Sürükleyin</p>
+        <p style="font-size: 0.8rem; color: #9ca3af;">En fazla 4 adet görsel ekleyebilirsiniz.</p>
+    </div>
+
+    <div class="thumbnails" id="thumbContainer"></div>
+
+    <div class="actions">
+        <button id="mergeBtn" disabled>Belgeleri Birleştir</button>
+        <button id="downloadBtn" class="download" style="display:none;">JPG Olarak İndir</button>
+        <button id="clearBtn" class="clear" style="display:none;">Temizle</button>
+    </div>
+
+    <div class="status-box" id="statusBox"></div>
+
+    <div class="preview-container" id="previewContainer">
+        <img id="resultPreview" alt="Birleştirilmiş Önizleme">
+    </div>
+</div>
+
+<canvas id="canvas" style="display:none;"></canvas>
+
+<script>
+    const fileInput = document.getElementById('fileInput');
+    const dropZone = document.getElementById('dropZone');
+    const thumbContainer = document.getElementById('thumbContainer');
+    const layoutSelect = document.getElementById('layout');
+    const gapInput = document.getElementById('gap');
+    const maxSizeInput = document.getElementById('maxSizeKB');
+    const mergeBtn = document.getElementById('mergeBtn');
+    const downloadBtn = document.getElementById('downloadBtn');
+    const clearBtn = document.getElementById('clearBtn');
+    const statusBox = document.getElementById('statusBox');
+    const previewContainer = document.getElementById('previewContainer');
+    const resultPreview = document.getElementById('resultPreview');
+    const canvas = document.getElementById('canvas');
+    const ctx = canvas.getContext('2d');
+
+    let loadedImages = []; // { file, img, url }
+    let finalBlob = null;
+
+    // Sürükle-bırak olayları
+    dropZone.addEventListener('dragover', (e) => {
+        e.preventDefault();
+        dropZone.style.borderColor = '#3b82f6';
+    });
+    dropZone.addEventListener('dragleave', () => dropZone.style.borderColor = '#555');
+    dropZone.addEventListener('drop', (e) => {
+        e.preventDefault();
+        dropZone.style.borderColor = '#555';
+        handleFiles(e.dataTransfer.files);
+    });
+
+    fileInput.addEventListener('change', (e) => {
+        handleFiles(e.target.files);
+        fileInput.value = '';
+    });
+
+    async function handleFiles(files) {
+        const remaining = 4 - loadedImages.length;
+        if (remaining <= 0) {
+            alert('En fazla 4 adet belge ekleyebilirsiniz.');
+            return;
+        }
+
+        const toAdd = Array.from(files).slice(0, remaining);
+        for (const file of toAdd) {
+            if (!file.type.startsWith('image/')) continue;
+            const url = URL.createObjectURL(file);
+            const img = await loadImage(url);
+            loadedImages.push({ file, img, url });
+        }
+
+        // Kullanıcı 3 veya 4 resim yüklerse otomatik uygun düzeni öner
+        if (loadedImages.length > 2 && layoutSelect.value === '2-row') {
+            layoutSelect.value = '4-row';
+        } else if (loadedImages.length <= 2) {
+            layoutSelect.value = '2-row';
+        }
+
+        renderThumbs();
+    }
+
+    function loadImage(url) {
+        return new Promise((resolve, reject) => {
+            const img = new Image();
+            img.onload = () => resolve(img);
+            img.onerror = reject;
+            img.src = url;
+        });
+    }
+
+    function renderThumbs() {
+        thumbContainer.innerHTML = '';
+        loadedImages.forEach((item, index) => {
+            const div = document.createElement('div');
+            div.className = 'thumb';
+            div.innerHTML = `
+                <button class="remove-btn" title="Kaldır">&times;</button>
+                <img src="${item.url}" alt="${item.file.name}">
+                <span>${index + 1}. ${item.file.name}</span>
+            `;
+            div.querySelector('.remove-btn').onclick = () => {
+                URL.revokeObjectURL(item.url);
+                loadedImages.splice(index, 1);
+                renderThumbs();
+            };
+            thumbContainer.appendChild(div);
+        });
+
+        mergeBtn.disabled = loadedImages.length < 2;
+        clearBtn.style.display = loadedImages.length > 0 ? 'inline-block' : 'none';
+    }
+
+    clearBtn.onclick = () => {
+        loadedImages.forEach(i => URL.revokeObjectURL(i.url));
+        loadedImages = [];
+        finalBlob = null;
+        renderThumbs();
+        downloadBtn.style.display = 'none';
+        previewContainer.style.display = 'none';
+        statusBox.style.display = 'none';
+    };
+
+    function canvasToBlob(c, quality) {
+        return new Promise(resolve => c.toBlob(resolve, 'image/jpeg', quality));
+    }
+
+    function drawLayout(scale, layout, gap) {
+        const count = loadedImages.length;
+        const cols = (layout === '2-row') ? Math.min(2, count) :
+                     (layout === '4-row') ? count :
+                     2;
+        const rows = Math.ceil(count / cols);
+
+        // Her görseli aynı yüksekliğe getir (en büyük yüksekliği baz alarak, en-boy oranını koruyarak)
+        const baseHeight = Math.max(...loadedImages.map(item => item.img.naturalHeight));
+        const targetH = Math.round(baseHeight * scale);
+        const scaledGap = Math.round(gap * scale);
+
+        const drawItems = loadedImages.map(item => {
+            const ratio = item.img.naturalWidth / item.img.naturalHeight;
+            return {
+                img: item.img,
+                w: Math.round(targetH * ratio),
+                h: targetH
+            };
+        });
+
+        // Satır genişliklerini ve toplam tuval boyutunu hesapla
+        const rowWidths = [];
+        for (let r = 0; r < rows; r++) {
+            let rw = 0;
+            for (let c = 0; c < cols; c++) {
+                const idx = r * cols + c;
+                if (idx >= drawItems.length) break;
+                rw += drawItems[idx].w;
+                if (c > 0) rw += scaledGap;
+            }
+            rowWidths.push(rw);
+        }
+
+        const totalW = Math.max(...rowWidths) + scaledGap * 2;
+        const totalH = (rows * targetH) + ((rows - 1) * scaledGap) + scaledGap * 2;
+
+        canvas.width = totalW;
+        canvas.height = totalH;
+
+        // Beyaz arka plan (JPG için şeffaflık yerine beyaz kağıt rengi)
+        ctx.fillStyle = '#FFFFFF';
+        ctx.fillRect(0, 0, totalW, totalH);
+
+        // Görselleri çiz
+        ctx.imageSmoothingEnabled = true;
+        ctx.imageSmoothingQuality = 'high';
+
+        for (let r = 0; r < rows; r++) {
+            let x = scaledGap;
+            const y = scaledGap + r * (targetH + scaledGap);
+            for (let c = 0; c < cols; c++) {
+                const idx = r * cols + c;
+                if (idx >= drawItems.length) break;
+                const item = drawItems[idx];
+                ctx.drawImage(item.img, x, y, item.w, item.h);
+                x += item.w + scaledGap;
+            }
+        }
+    }
+
+    mergeBtn.onclick = async () => {
+        if (loadedImages.length < 2) return;
+
+        mergeBtn.disabled = true;
+        statusBox.style.display = 'block';
+        statusBox.textContent = 'Belgeler işleniyor ve 1 MB altına optimize ediliyor...';
+
+        const layout = layoutSelect.value;
+        const gap = Math.max(0, parseInt(gapInput.value, 10) || 0);
+        const maxBytes = (parseInt(maxSizeInput.value, 10) || 990) * 1024;
+
+        let scale = 1.0;
+        let quality = 0.95;
+        let blob = null;
+
+        // Önce orijinal çözünürlükte (scale = 1.0) kaliteyi kademeli düşürerek dene.
+        // Kalite 0.70'in altına düşerse okunabilirlik bozulmasın diye çözünürlüğü %10 küçültüp kaliteyi yüksek tut.
+        while (scale >= 0.3) {
+            drawLayout(scale, layout, gap);
+
+            for (quality = 0.95; quality >= 0.65; quality -= 0.05) {
+                blob = await canvasToBlob(canvas, quality);
+                if (blob.size <= maxBytes) break;
+            }
+
+            if (blob && blob.size <= maxBytes) break;
+            scale = Number((scale - 0.1).toFixed(2));
+        }
+
+        // Eğer hâlâ büyükse (çok aşırı piksel durumunda) son çare kaliteyi daha da düşür
+        if (blob && blob.size > maxBytes) {
+            for (quality = 0.60; quality >= 0.25; quality -= 0.05) {
+                blob = await canvasToBlob(canvas, quality);
+                if (blob.size <= maxBytes) break;
+            }
+        }
+
+        finalBlob = blob;
+        const previewUrl = URL.createObjectURL(blob);
+        resultPreview.src = previewUrl;
+        previewContainer.style.display = 'block';
+        downloadBtn.style.display = 'inline-block';
+
+        const sizeKB = (blob.size / 1024).toFixed(1);
+        const statusColor = blob.size <= maxBytes ? '#10b981' : '#f59e0b';
+        statusBox.innerHTML = `
+            <strong style="color:${statusColor}">İşlem Tamamlandı!</strong> | 
+            Çıktı Boyutu: <strong>${sizeKB} KB</strong> | 
+            Çözünürlük: <strong>${canvas.width} x ${canvas.height} px</strong> | 
+            JPEG Kalitesi: <strong>%${Math.round(quality * 100)}</strong> | 
+            Ölçek: <strong>%${Math.round(scale * 100)}</strong>
+        `;
+
+        mergeBtn.disabled = false;
+    };
+
+    downloadBtn.onclick = () => {
+        if (!finalBlob) return;
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(finalBlob);
+        a.download = `birlestirilmis_${loadedImages.length}lu_belge.jpg`;
+        a.click();
+    };
+</script>
+</body>
+</html>
